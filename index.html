@@ -131,22 +131,23 @@
 
     /* Shared Top Bar with Official Logo */
     .slide-header {
-      display: flex;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
       align-items: center;
-      justify-content: space-between;
-      gap: 1.5cqw;
+      gap: 1.2cqw;
       flex-shrink: 0;
     }
 
     .logo-badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.85cqw;
-      background: rgba(255, 255, 255, 0.95);
-      padding: 0.42cqw 1.05cqw;
-      border-radius: 0.85cqw;
+      gap: 0.75cqw;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 0.38cqw 0.95cqw;
+      border-radius: 0.8cqw;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
       border: 0.1cqw solid rgba(151, 232, 73, 0.55);
+      justify-self: start;
     }
 
     .logo-badge img {
@@ -777,6 +778,88 @@
       text-align: center;
     }
 
+    /* ================= SLIDES 10-16 (Nutrients, Insecticides, Spraying, Thank You) ================= */
+    .n17-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr 1fr;
+      gap: 1.1cqw;
+      align-items: center;
+      flex: 1;
+      min-height: 0;
+    }
+    .n-chip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.55cqw;
+    }
+    .n-chip-grid.micro { grid-template-columns: repeat(2, 1fr); }
+    .n-chip {
+      background: rgba(12, 54, 29, 0.88);
+      border: 0.1cqw solid var(--lime);
+      border-radius: 0.8cqw;
+      padding: 0.55cqw 0.4cqw;
+      text-align: center;
+    }
+    .n-chip.m { border-color: var(--gold); background: rgba(45, 34, 8, 0.72); }
+    .n-sym { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.45cqw; font-weight: 800; color: var(--lime); line-height: 1.1; }
+    .n-chip.m .n-sym { color: var(--gold); }
+    .n-gu { font-size: 0.96cqw; font-weight: 700; color: #fff; margin-top: 0.1cqw; }
+    .n17-center {
+      text-align: center;
+      background: radial-gradient(circle, rgba(20, 87, 49, 0.88), rgba(7, 34, 18, 0.95));
+      border: 0.15cqw solid var(--lime);
+      border-radius: 1.4cqw;
+      padding: 1.4cqw 1cqw;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+    }
+    .n17-big { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 4.5cqw; font-weight: 800; color: var(--gold); line-height: 1; }
+    .n17-lbl { font-size: 1.5cqw; font-weight: 800; color: #fff; margin-top: 0.25cqw; }
+
+    .nutr-tbl { width: 100%; border-collapse: collapse; font-size: 0.86cqw; }
+    .nutr-tbl th { background: #145731; color: var(--gold); padding: 0.34cqw 0.5cqw; text-align: left; }
+    .nutr-tbl td { padding: 0.27cqw 0.5cqw; border-bottom: 1px solid rgba(16,42,25,0.12); vertical-align: middle; line-height: 1.28; }
+    .sym-dot {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 2cqw; height: 2cqw; border-radius: 50%;
+      background: #145731; color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.85cqw; font-weight: 800;
+    }
+    .sym-dot.m { background: #b87314; }
+
+    .s13-top { display: grid; grid-template-columns: 1fr 1fr; gap: 1cqw; }
+    .s14-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1cqw; flex: 1; min-height: 0; }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 0.34cqw; }
+    .form-row { display: flex; gap: 0.6cqw; align-items: baseline; font-size: 0.9cqw; border-bottom: 1px dashed rgba(16,42,25,0.15); padding-bottom: 0.24cqw; }
+    .form-code { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: #145731; min-width: 2.6cqw; }
+
+    .s15-grid { display: grid; grid-template-columns: 1.1fr 1fr 1.1fr; gap: 0.85cqw; flex: 1; min-height: 0; }
+    .nozzle-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4cqw; text-align: center; }
+    .noz-box { background: #eef7ec; border-radius: 0.55cqw; padding: 0.35cqw 0.25cqw; font-size: 0.78cqw; color: #102a19; }
+    .noz-box strong { display: block; color: #145731; font-size: 0.82cqw; margin-bottom: 0.15cqw; }
+
+    /* Slide 16 Thank You */
+    .ty-wrap {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 1.3cqw;
+    }
+    .ty-badge {
+      font-size: 1.3cqw; font-weight: 700; color: var(--lime);
+      background: rgba(151, 232, 73, 0.14); border: 0.1cqw solid var(--lime);
+      padding: 0.35cqw 1.4cqw; border-radius: 999px;
+    }
+    .ty-title {
+      font-size: 6.8cqw; font-weight: 800; line-height: 1.05;
+      background: linear-gradient(120deg, #ffffff, #f8de7e, #97e849);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .ty-msg {
+      max-width: 58cqw; font-size: 1.95cqw; font-weight: 700; line-height: 1.45; color: #ffffff;
+    }
+    .ty-contact {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2cqw;
+      background: rgba(12, 54, 29, 0.88); border: 0.12cqw solid rgba(151, 232, 73, 0.45);
+      border-radius: 1.1cqw; padding: 0.9cqw 2cqw; font-size: 1.1cqw; font-weight: 600; color: var(--gold);
+    }
+
     /* ================= MOBILE PORTRAIT RESPONSIVE ================= */
     @media (max-width: 768px) and (orientation: portrait) {
       html, body { overflow: auto; }
@@ -840,10 +923,21 @@
       .s3-pcard img { width: 64px; height: 48px; }
       .s3-pcard span { font-size: 13px; }
 
-      .s4-top, .s4-bottom, .s5-grid, .s5-bottom-left, .weed-cols, .s6-bottom, .s7-top, .s7-bottom, .s9-top, .s9-bottom, .tips-grid {
+      .s4-top, .s4-bottom, .s5-grid, .s5-bottom-left, .weed-cols, .s6-bottom, .s7-top, .s7-bottom, .s9-top, .s9-bottom, .tips-grid, .n17-layout, .s13-top, .s14-grid, .s15-grid {
         grid-template-columns: 1fr !important;
         gap: 10px;
       }
+      .nozzle-4 { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+      .nutr-tbl { font-size: 12px; }
+      .sym-dot { width: 24px; height: 24px; font-size: 11px; }
+      .n-sym { font-size: 18px; }
+      .n-gu { font-size: 13px; }
+      .n17-big { font-size: 46px; }
+      .n17-lbl { font-size: 16px; }
+      .form-row { font-size: 13px; }
+      .ty-title { font-size: 48px; }
+      .ty-msg { font-size: 18px; }
+      .ty-contact { font-size: 13px; padding: 10px; }
       .crops-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
       .crop-emoji { font-size: 24px; }
       .crop-name { font-size: 16px; }
@@ -891,7 +985,7 @@
               <span class="logo-divider"></span>
               <span class="logo-sub">Consultancy Farming &bull; Urban Garden &bull; Organic Food Product</span>
             </div>
-            <div class="slide-num-pill">01 / 09</div>
+            <div class="slide-num-pill">01 / 16</div>
           </header>
 
           <div class="s1-split">
@@ -971,7 +1065,7 @@
               <h2 class="slide-title">ખાતર નાખતા પહેલાં <span class="hl-lime">જમીનને સમજો!</span></h2>
               <div class="slide-subtitle">Know Your Soil, Grow Better Crops</div>
             </div>
-            <div class="slide-num-pill">02 / 09</div>
+            <div class="slide-num-pill">02 / 16</div>
           </header>
 
           <div class="s2-flow">
@@ -1024,7 +1118,7 @@
             <div class="slide-title-wrap">
               <h2 class="slide-title">જમીનનો <span class="hl-gold">pH, EC, TDS, Organic Carbon</span> અને <span class="hl-lime">પોષક તત્વો</span></h2>
             </div>
-            <div class="slide-num-pill">03 / 09</div>
+            <div class="slide-num-pill">03 / 16</div>
           </header>
 
           <div class="s3-grid">
@@ -1093,7 +1187,7 @@
             <div class="slide-title-wrap">
               <h2 class="slide-title">જમીનની <span class="hl-lime">pH (પી-એચ)</span></h2>
             </div>
-            <div class="slide-num-pill">04 / 09</div>
+            <div class="slide-num-pill">04 / 16</div>
           </header>
 
           <div class="s4-top">
@@ -1169,7 +1263,7 @@
             <div class="slide-title-wrap">
               <h2 class="slide-title">ઘરેલુ ઉપચારથી જમીનની <span class="hl-lime">pH કેવી રીતે ખબર પડે?</span></h2>
             </div>
-            <div class="slide-num-pill">05 / 09</div>
+            <div class="slide-num-pill">05 / 16</div>
           </header>
 
           <div class="s5-grid">
@@ -1251,7 +1345,7 @@
               <h2 class="slide-title">ગુજરાતના મુખ્ય પાકો માટે <span class="hl-lime">યોગ્ય જમીનનો pH</span></h2>
               <div class="slide-subtitle">વિવિધ પાકો માટે શ્રેષ્ઠ જમીનનો pH (આદર્શ રેન્જ)</div>
             </div>
-            <div class="slide-num-pill">06 / 09</div>
+            <div class="slide-num-pill">06 / 16</div>
           </header>
 
           <div class="crops-grid">
@@ -1299,7 +1393,7 @@
               <h2 class="slide-title">જમીનની <span class="hl-lime">EC (ઈસી)</span></h2>
               <div class="slide-subtitle">જમીનની ક્ષારતા જાણવાનું મહત્વપૂર્ણ પરિમાણ</div>
             </div>
-            <div class="slide-num-pill">07 / 09</div>
+            <div class="slide-num-pill">07 / 16</div>
           </header>
 
           <div class="s7-top">
@@ -1364,7 +1458,7 @@
               <h2 class="slide-title">જમીનનો <span class="hl-lime">TDS (ટીડીએસ)</span></h2>
               <div class="slide-subtitle">જમીનમાં રહેલા કુલ દ્રાવ્ય ક્ષારોનું પ્રમાણ</div>
             </div>
-            <div class="slide-num-pill">08 / 09</div>
+            <div class="slide-num-pill">08 / 16</div>
           </header>
 
           <div class="s7-top">
@@ -1430,7 +1524,7 @@
               <h2 class="slide-title">જમીનનો <span class="hl-lime">Organic Carbon (ઓર્ગેનિક કાર્બન)</span></h2>
               <div class="slide-subtitle">જમીનની જીવંતતા અને ઉર્વરતાનું મૂળ આધાર</div>
             </div>
-            <div class="slide-num-pill">09 / 09</div>
+            <div class="slide-num-pill">09 / 16</div>
           </header>
 
           <div class="s9-top">
@@ -1501,13 +1595,323 @@
           </div>
         </section>
 
+        <!-- ==================== SLIDE 10 (17 Essential Nutrients) ==================== -->
+        <section class="slide" data-title="17 આવશ્યક તત્વો">
+          <header class="slide-header anim-up" style="--d:0.05s">
+            <div class="logo-badge"><img src="./assets/logo.png" alt="Khedutpreneur" /></div>
+            <div class="slide-title-wrap">
+              <h2 class="slide-title">છોડ માટે જરૂરી <span class="hl-lime">17 આવશ્યક તત્વો</span></h2>
+            </div>
+            <div class="slide-num-pill">10 / 16</div>
+          </header>
+
+          <div class="n17-layout">
+            <div class="g-card anim-left" style="--d:0.15s">
+              <div class="pill-head pill-lime" style="width:100%; justify-content:center;">મુખ્ય પોષક તત્વો (મેક્રો) – 9</div>
+              <div class="n-chip-grid">
+                <div class="n-chip"><div class="n-sym">C</div><div class="n-gu">કાર્બન</div></div>
+                <div class="n-chip"><div class="n-sym">H</div><div class="n-gu">હાઈડ્રોજન</div></div>
+                <div class="n-chip"><div class="n-sym">O</div><div class="n-gu">ઓક્સિજન</div></div>
+                <div class="n-chip"><div class="n-sym">N</div><div class="n-gu">નાઈટ્રોજન</div></div>
+                <div class="n-chip"><div class="n-sym">P</div><div class="n-gu">ફોસ્ફરસ</div></div>
+                <div class="n-chip"><div class="n-sym">K</div><div class="n-gu">પોટેશિયમ</div></div>
+                <div class="n-chip"><div class="n-sym">Ca</div><div class="n-gu">કેલ્શિયમ</div></div>
+                <div class="n-chip"><div class="n-sym">Mg</div><div class="n-gu">મેગ્નેશિયમ</div></div>
+                <div class="n-chip"><div class="n-sym">S</div><div class="n-gu">સલ્ફર</div></div>
+              </div>
+            </div>
+
+            <div class="n17-center anim-pop" style="--d:0.28s">
+              <div class="n17-big">17</div>
+              <div class="n17-lbl">આવશ્યક પોષક તત્વો</div>
+              <div class="card-photo-banner" style="height:8.5cqw; margin-top:0.8cqw;"><img src="./assets/photos/crop_seedlings.jpg" alt="Healthy Plant Growth" /></div>
+              <p style="font-size:0.95cqw; color:var(--text-soft); margin-top:0.6cqw;">9 મેક્રો + 8 માઈક્રો તત્વોનું સંતુલન = શ્રેષ્ઠ પાક ઉત્પાદન</p>
+            </div>
+
+            <div class="g-card anim-right" style="--d:0.38s">
+              <div class="pill-head pill-gold" style="width:100%; justify-content:center;">સૂક્ષ્મ પોષક તત્વો (માઈક્રો) – 8</div>
+              <div class="n-chip-grid micro">
+                <div class="n-chip m"><div class="n-sym">Fe</div><div class="n-gu">આયર્ન</div></div>
+                <div class="n-chip m"><div class="n-sym">Mn</div><div class="n-gu">મેંગેનીઝ</div></div>
+                <div class="n-chip m"><div class="n-sym">Zn</div><div class="n-gu">ઝીંક</div></div>
+                <div class="n-chip m"><div class="n-sym">Cu</div><div class="n-gu">કોપર</div></div>
+                <div class="n-chip m"><div class="n-sym">B</div><div class="n-gu">બોરોન</div></div>
+                <div class="n-chip m"><div class="n-sym">Mo</div><div class="n-gu">મોલિબ્ડેનમ</div></div>
+                <div class="n-chip m"><div class="n-sym">Cl</div><div class="n-gu">ક્લોરિન</div></div>
+                <div class="n-chip m"><div class="n-sym">Ni</div><div class="n-gu">નિકેલ</div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 11 (Macro 9) ==================== -->
+        <section class="slide" data-title="મુખ્ય પોષક તત્વો (9)">
+          <header class="slide-header anim-up" style="--d:0.05s">
+            <div class="logo-badge"><img src="./assets/logo.png" alt="Khedutpreneur" /></div>
+            <div class="slide-title-wrap">
+              <h2 class="slide-title">મુખ્ય પોષક તત્વો (મેક્રો) – <span class="hl-lime">9</span></h2>
+              <div class="slide-subtitle">છોડની વૃદ્ધિ અને વધારે ઉત્પાદન માટે વધુ પ્રમાણમાં જરૂરી તત્વો</div>
+            </div>
+            <div class="slide-num-pill">11 / 16</div>
+          </header>
+
+          <div class="l-card anim-up" style="--d:0.15s; flex:1; overflow:hidden; padding:0.75cqw 1cqw;">
+            <table class="nutr-tbl">
+              <thead><tr><th>તત્વ</th><th>નામ</th><th>છોડમાં મુખ્ય કામ (ભૂમિકા)</th></tr></thead>
+              <tbody>
+                <tr><td><span class="sym-dot">C</span></td><td><strong>કાર્બન</strong></td><td>છોડના શરીરનો મુખ્ય આધાર; કાર્બોહાઈડ્રેટ, પ્રોટીન, ચરબી અને સજીવ સંયોજનો બનાવે છે.</td></tr>
+                <tr><td><span class="sym-dot">H</span></td><td><strong>હાઈડ્રોજન</strong></td><td>પાણી અને સજીવ સંયોજનોનો અગત્યનો ભાગ; કોષની પ્રવૃત્તિ અને ઊર્જા પ્રક્રિયામાં મદદ કરે છે.</td></tr>
+                <tr><td><span class="sym-dot">O</span></td><td><strong>ઓક્સિજન</strong></td><td>શ્વસન (Respiration) અને ઊર્જા ઉત્પન્ન માટે જરૂરી; સજીવ દ્રવ્યોના નિર્માણમાં ભાગ લે છે.</td></tr>
+                <tr><td><span class="sym-dot">N</span></td><td><strong>નાઈટ્રોજન</strong></td><td>પાનનો ઝડપી વિકાસ અને ગાઢ લીલાશ (ક્લોરોફિલ) આપે છે; પ્રોટીન, એન્ઝાઈમ અને વૃદ્ધિ માટે જરૂરી.</td></tr>
+                <tr><td><span class="sym-dot">P</span></td><td><strong>ફોસ્ફરસ</strong></td><td>મૂળ વિકાસ મજબૂત કરે છે; ફૂલનો વિકાસ, ફળ બેસવું, બીજ રચના અને ઊર્જા પરિવહન (ATP) માટે મહત્વપૂર્ણ.</td></tr>
+                <tr><td><span class="sym-dot">K</span></td><td><strong>પોટેશિયમ</strong></td><td>પાણીનું સંતુલન જાળવે છે અને તણાવ સહનશક્તિ વધારે છે; રોગપ્રતિકાર શક્તિ, દાણા/ફળની ગુણવત્તા અને મીઠાશ વધારે છે.</td></tr>
+                <tr><td><span class="sym-dot">Ca</span></td><td><strong>કેલ્શિયમ</strong></td><td>કોષ ભીત (Cell Wall) મજબૂત બનાવે છે; મૂળ અને નવી કોષોની વૃદ્ધિ તથા ફળની સંગ્રહ ક્ષમતા વધારે છે.</td></tr>
+                <tr><td><span class="sym-dot">Mg</span></td><td><strong>મેગ્નેશિયમ</strong></td><td>ક્લોરોફિલનું કેન્દ્રીય તત્વ – પ્રકાશ સંશ્લેષણ (Photosynthesis) અને પોષક તત્વોના પરિવહનમાં મદદ કરે છે.</td></tr>
+                <tr><td><span class="sym-dot">S</span></td><td><strong>સલ્ફર</strong></td><td>પ્રોટીન, એન્ઝાઈમ અને વિટામિનના નિર્માણમાં જરૂરી; તેલબીયા પાકોમાં તેલની માત્રા અને ગુણવત્તા વધારે છે.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 12 (Micro 8) ==================== -->
+        <section class="slide" data-title="સૂક્ષ્મ પોષક તત્વો (8)">
+          <header class="slide-header anim-up" style="--d:0.05s">
+            <div class="logo-badge"><img src="./assets/logo.png" alt="Khedutpreneur" /></div>
+            <div class="slide-title-wrap">
+              <h2 class="slide-title">સૂક્ષ્મ પોષક તત્વો (માઈક્રો) – <span class="hl-gold">8</span></h2>
+              <div class="slide-subtitle">ઓછી માત્રામાં જરૂરી, પરંતુ છોડના સ્વાસ્થ્ય અને ઉત્પાદન માટે એટલા જ મહત્વપૂર્ણ</div>
+            </div>
+            <div class="slide-num-pill">12 / 16</div>
+          </header>
+
+          <div class="l-card anim-up" style="--d:0.15s; flex:1; overflow:hidden; padding:0.8cqw 1cqw;">
+            <table class="nutr-tbl">
+              <thead><tr><th>તત્વ</th><th>નામ</th><th>છોડમાં મુખ્ય કામ (ભૂમિકા)</th></tr></thead>
+              <tbody>
+                <tr><td><span class="sym-dot m">Fe</span></td><td><strong>આયર્ન (લોહ)</strong></td><td>ક્લોરોફિલ બનાવવામાં મદદ કરે છે; પાનમાં લીલાશ જાળવે છે અને પ્રકાશ સંશ્લેષણ સુધારે છે.</td></tr>
+                <tr><td><span class="sym-dot m">Mn</span></td><td><strong>મેંગેનીઝ</strong></td><td>પ્રકાશ સંશ્લેષણમાં ભાગ લે છે; વિવિધ એન્ઝાઈમોને સક્રિય કરે છે અને છોડની વૃદ્ધિમાં મદદ કરે છે.</td></tr>
+                <tr><td><span class="sym-dot m">Zn</span></td><td><strong>ઝીંક</strong></td><td>વૃદ્ધિ હોર્મોન (IAA)ના નિર્માણમાં મદદ કરે છે; ડાંઠની વૃદ્ધિ, પાનનો વિકાસ અને ફૂલધારણ સુધારે છે.</td></tr>
+                <tr><td><span class="sym-dot m">Cu</span></td><td><strong>કોપર</strong></td><td>એન્ઝાઈમ સક્રિયતા અને પ્રોટીન નિર્માણમાં ભાગ લે છે; છોડની રોગપ્રતિકાર શક્તિ અને તણાવ સહનશક્તિ વધારે છે.</td></tr>
+                <tr><td><span class="sym-dot m">B</span></td><td><strong>બોરોન</strong></td><td>ફૂલનું નિર્માણ, પરાગણ અને ફળ બેસવામાં જરૂરી; ફળની ગુણવત્તા, કદ અને દાણાની ભરાવટમાં વધારો કરે છે.</td></tr>
+                <tr><td><span class="sym-dot m">Mo</span></td><td><strong>મોલિબ્ડેનમ</strong></td><td>નાઈટ્રોજનના ઉપયોગ (N મેટાબોલિઝમ)માં મદદ કરે છે; કઠોળ પાકોમાં મૂળની ગાંઠ (Rhizobium)ની ક્રિયાશીલતા વધારે છે.</td></tr>
+                <tr><td><span class="sym-dot m">Cl</span></td><td><strong>ક્લોરિન</strong></td><td>છોડમાં પાણીનું સંતુલન જાળવે છે; પ્રકાશ સંશ્લેષણમાં સહાય કરે છે અને રોગપ્રતિકાર શક્તિ વધારે છે.</td></tr>
+                <tr><td><span class="sym-dot m">Ni</span></td><td><strong>નિકેલ</strong></td><td>યુરિયાનું પરિવર્તન (Urea ➜ ઉપયોગી નાઈટ્રોજન) કરવામાં મદદ કરે છે; બીજના અંકુરણ, વિકાસ અને ગુણવત્તા માટે જરૂરી.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 13 (Insecticides) ==================== -->
+        <section class="slide" data-title="જંતુનાશક દવાઓ">
+          <header class="slide-header anim-up" style="--d:0.05s">
+            <div class="logo-badge"><img src="./assets/logo.png" alt="Khedutpreneur" /></div>
+            <div class="slide-title-wrap">
+              <h2 class="slide-title">જંતુનાશક દવાઓ <span class="hl-lime">(Insecticides)</span></h2>
+              <div class="slide-subtitle">પાકને નુકસાન કરતી જીવાતોને નિયંત્રિત અથવા નાશ કરવા માટે વપરાતી દવાઓ</div>
+            </div>
+            <div class="slide-num-pill">13 / 16</div>
+          </header>
+
+          <div class="s13-top">
+            <div class="g-card anim-left" style="--d:0.15s">
+              <div class="pill-head pill-lime">🐞 જંતુનાશક દવાઓ શું છે?</div>
+              <p style="font-size:1.05cqw; line-height:1.45;">
+                જે દવાઓ પાકમાં થતા હાનિકારક જંતુઓ, ચૂસિયાં અને ઈયળોનો નાશ કરી પાકનું રક્ષણ કરે છે, તેને <strong>જંતુનાશક દવાઓ (Insecticides)</strong> કહે છે.
+              </p>
+            </div>
+            <div class="g-card anim-right" style="--d:0.25s">
+              <div class="pill-head pill-gold">🎯 જંતુનાશક દવાઓનો મુખ્ય ઉદ્દેશ</div>
+              <ul class="bullet-list" style="display:grid; grid-template-columns:1fr 1fr; gap:0.35cqw;">
+                <li><span class="b-dot">✓</span><span>જંતુઓની સંખ્યા ઘટાડવી.</span></li>
+                <li><span class="b-dot">✓</span><span>પાકનું નુકસાન અટકાવવું.</span></li>
+                <li><span class="b-dot">✓</span><span>ઉત્પાદન અને ગુણવત્તા જાળવવી.</span></li>
+                <li><span class="b-dot">✓</span><span>જંતુ દ્વારા ફેલાતા રોગો ઘટાડવા.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="l-card anim-up" style="--d:0.35s; flex:1; padding:0.7cqw 0.95cqw;">
+            <div class="pill-head pill-green" style="font-size:1.05cqw;">જંતુનાશક દવાઓના મુખ્ય પ્રકારો અને તેમનું કાર્ય</div>
+            <table class="nutr-tbl" style="font-size:0.86cqw;">
+              <thead><tr><th>પ્રકાર</th><th>કાર્ય કરવાની રીત</th><th>છોડમાં વર્તન</th><th>મુખ્ય ઉદાહરણ</th><th>યોગ્ય ઉપયોગ / લક્ષ્યાંક</th></tr></thead>
+              <tbody>
+                <tr><td><strong>કોન્ટેક્ટ (Contact)</strong></td><td>જંતુના શરીર પર લાગતાં જ સીધી અસર કરે.</td><td>છોડમાં પ્રવેશતી નથી, માત્ર સપાટી પર કાર્ય કરે.</td><td>સાઈપરમેથ્રિન, ડેલ્ટામેથ્રિન, લેમ્ડા-સાઈહેલોથ્રિન</td><td>ઝડપી અસર, પાન પર રહેલા જંતુઓ માટે.</td></tr>
+                <tr><td><strong>સિસ્ટેમિક (Systemic)</strong></td><td>છોડમાં શોષાઈને પાણીના પ્રવાહ સાથે સમગ્ર ભાગોમાં પહોંચે.</td><td>જડ/પાનથી શોષાઈ ઝાઈલમ દ્વારા ઉપર ફેલાય.</td><td>ઈમિડાક્લોપ્રિડ, થાયમેથોક્સામ, એસિટામિપ્રિડ</td><td>ચૂસિયાં જંતુઓ (સફેદ માખી, થ્રીપ્સ, મોલો, તડતડિયાં).</td></tr>
+                <tr><td><strong>ટ્રાન્સલેમિનાર</strong></td><td>પાનની એક સપાટીએ શોષાઈ બીજી સપાટી સુધી પહોંચે.</td><td>પાનની અંદર / પાંદડાની ગાંઠોમાં ફેલાય (લોકલ ગતિ).</td><td>એબામેક્ટિન, સ્પાયરોટેટ્રામેટ, ટેટ્રાનિલિપ્રોલ</td><td>પાનની નીચે રહેલા જંતુઓ (થ્રીપ્સ, માઈટ્સ, લીફ માઈનર).</td></tr>
+                <tr><td><strong>ફ્યુમિગન્ટ (Fumigant)</strong></td><td>વાયુ સ્વરૂપે ફેલાઈ શ્વાસ દ્વારા જંતુને મારે.</td><td>વાયુરૂપે ફેલાય, બંધ જગ્યામાં અસરકારક.</td><td>એલ્યુમિનિયમ ફોસ્ફાઈડ (સ્ટોરેજ માટે)</td><td>સંગ્રહ, કોઠાર, ગોડાઉનમાં હાનિકારક જંતુઓ માટે.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 14 (Insecticides 2 + IPM) ==================== -->
+        <section class="slide" data-title="દવાના પ્રકારો અને IPM">
+          <header class="slide-header anim-up" style="--d:0.05s">
+            <div class="logo-badge"><img src="./assets/logo.png" alt="Khedutpreneur" /></div>
+            <div class="slide-title-wrap">
+              <h2 class="slide-title">દવાના અન્ય પ્રકારો, <span class="hl-lime">ફોર્મ્યુલેશન</span> અને <span class="hl-gold">IPM</span></h2>
+            </div>
+            <div class="slide-num-pill">14 / 16</div>
+          </header>
+
+          <div class="s14-grid">
+            <div class="l-card anim-left" style="--d:0.15s">
+              <div class="pill-head pill-green" style="font-size:1.05cqw">🔬 અન્ય પ્રકારો (કાર્ય મુજબ)</div>
+              <table class="nutr-tbl" style="font-size:0.84cqw;">
+                <tbody>
+                  <tr><td><strong>સ્ટમક એક્શન (Stomach Poison)</strong></td><td>જંતુ ખોરાક તરીકે ખાય ત્યારે અસર કરે (એમામેક્ટિન, BT, સ્પિનોસેડ).</td></tr>
+                  <tr><td><strong>એન્ટી-ફીડન્ટ (Antifeedant)</strong></td><td>જંતુને ખોરાક લેવાથી અટકાવે (અઝાડિરેક્ટિન / નીમ ઓઈલ, ફ્લોનિકામાઈડ).</td></tr>
+                  <tr><td><strong>IGR (Insect Growth Regulator)</strong></td><td>જંતુનું વૃદ્ધિચક્ર (ઈંડા, લાર્વા, પ્યુપા) અવરોધે (પાયરીપ્રોક્સિફેન, બ્યુપ્રોફેઝીન).</td></tr>
+                  <tr><td><strong>ઓવિસાઈડ (Ovicidal)</strong></td><td>જંતુના ઈંડાનો નાશ કરે (પ્રોપરગાઈટ, હેક્સીથિયાઝોક્સ).</td></tr>
+                  <tr><td><strong>લાર્વીસાઈડ (Larvicidal)</strong></td><td>ઈયળ (લાર્વા) અવસ્થામાં નાશ કરે (એમામેક્ટિન, ક્લોરાન્ટ્રાનિલિપ્રોલ).</td></tr>
+                  <tr><td><strong>એડલ્ટીસાઈડ (Adulticidal)</strong></td><td>પુખ્ત જંતુ (વયસ્ક)નો નાશ કરે (પાયરેથ્રોઈડ ગ્રુપ, એસિફેટ).</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:0.75cqw;">
+              <div class="l-card anim-right" style="--d:0.25s">
+                <div class="pill-head pill-lime" style="font-size:1.02cqw">🧪 દવાઓની મુખ્ય ફોર્મ્યુલેશન</div>
+                <div class="form-grid">
+                  <div class="form-row"><span class="form-code">EC</span><span>ઈમલ્સિફાયેબલ કોન્સન્ટ્રેટ – પ્રવાહી</span></div>
+                  <div class="form-row"><span class="form-code">SC</span><span>સસ્પેન્શન કોન્સન્ટ્રેટ – પ્રવાહી</span></div>
+                  <div class="form-row"><span class="form-code">SL</span><span>સોલ્યુબલ લિક્વિડ – પ્રવાહી</span></div>
+                  <div class="form-row"><span class="form-code">WG</span><span>વોટર ડિસ્પર્સિબલ ગ્રેન્યુલ – દાણા</span></div>
+                  <div class="form-row"><span class="form-code">WP</span><span>વેટેબલ પાઉડર – પાવડર</span></div>
+                  <div class="form-row"><span class="form-code">SP</span><span>સોલ્યુબલ પાઉડર – પાવડર</span></div>
+                  <div class="form-row"><span class="form-code">GR</span><span>ગ્રેન્યુલ (Soil/Granule) – જમીનમાં આપવા માટે</span></div>
+                </div>
+              </div>
+
+              <div class="g-card anim-up" style="--d:0.4s">
+                <div class="pill-head pill-gold" style="font-size:1cqw">🌿 સારી પ્રેક્ટિસ (IPM સાથે)</div>
+                <ul class="bullet-list" style="gap:0.25cqw;">
+                  <li style="font-size:0.88cqw"><span class="b-dot">✓</span><span>મર્યાદા કરતાં વધારે માત્રામાં દવાનો ઉપયોગ ન કરો.</span></li>
+                  <li style="font-size:0.88cqw"><span class="b-dot">✓</span><span>એક જ દવાનો સતત ઉપયોગ ટાળો (Rotation કરો).</span></li>
+                  <li style="font-size:0.88cqw"><span class="b-dot">✓</span><span>જૈવિક વિકલ્પો (નીમ, BT, બ્યુવેરિયા), ફેરોમોન ટ્રેપ અને PPE વાપરો.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 15 (Correct Spraying Method) ==================== -->
+        <section class="slide" data-title="છંટકાવની સાચી પદ્ધતિ">
+          <header class="slide-header anim-up" style="--d:0.05s">
+            <div class="logo-badge"><img src="./assets/logo.png" alt="Khedutpreneur" /></div>
+            <div class="slide-title-wrap">
+              <h2 class="slide-title">દવાનો છંટકાવ કરવાની <span class="hl-lime">સાચી પદ્ધતિ</span></h2>
+              <div class="slide-subtitle">યોગ્ય સાધન, માત્રા, સમય અને રીતથી સંપૂર્ણ અસર, ઓછો ખર્ચ અને સલામત પાક</div>
+            </div>
+            <div class="slide-num-pill">15 / 16</div>
+          </header>
+
+          <div class="s15-grid">
+            <!-- Col 1 -->
+            <div style="display:flex; flex-direction:column; gap:0.75cqw;">
+              <div class="l-card anim-left" style="--d:0.15s">
+                <div class="pill-head pill-lime" style="font-size:0.98cqw">1. યોગ્ય નોઝલની પસંદગી</div>
+                <div class="nozzle-4">
+                  <div class="noz-box"><strong>હોલો કોન</strong>સૂક્ષ્મ ઝાકળ (કીટનાશક/ફૂગનાશક)</div>
+                  <div class="noz-box"><strong>ફ્લેટ ફેન</strong>પાનની સારી કવરેજ (સામાન્ય)</div>
+                  <div class="noz-box"><strong>ફુલ કોન</strong>ઘન કવરેજ (ફૂગનાશક)</div>
+                  <div class="noz-box"><strong>ફ્લડ જેટ</strong>જમીન/નીંદણનાશક માટે</div>
+                </div>
+              </div>
+              <div class="l-card anim-left" style="--d:0.28s">
+                <div class="pill-head pill-green" style="font-size:0.98cqw">3. દવાની માત્રા કેવી રીતે નક્કી કરવી?</div>
+                <ul class="bullet-list" style="gap:0.25cqw;">
+                  <li style="font-size:0.86cqw"><span class="b-dot">✓</span><span>હંમેશા લેબલ પર દર્શાવેલી માત્રાનું પાલન કરો.</span></li>
+                  <li style="font-size:0.86cqw"><span class="b-dot">✓</span><span>પહેલાં થોડા પાણીમાં દવા ભેળવી, પછી બાકીનું પાણી ઉમેરો.</span></li>
+                  <li style="font-size:0.86cqw"><span class="b-dot">✓</span><span>એકથી વધુ દવા મિશ્રણ પહેલાં Compatibility ચકાસો.</span></li>
+                </ul>
+              </div>
+              <div class="g-card anim-up" style="--d:0.4s">
+                <div class="pill-head pill-gold" style="font-size:0.95cqw">6. વ્યક્તિગત સુરક્ષા (PPE)</div>
+                <p style="font-size:0.92cqw; font-weight:600;">😷 માસ્ક &bull; 🥽 ચશ્માં &bull; 🧤 દસ્તાના &bull; 🥼 પૂર્ણ બાહુ વસ્ત્ર &bull; 🥾 બૂટ</p>
+              </div>
+            </div>
+
+            <!-- Col 2 -->
+            <div style="display:flex; flex-direction:column; gap:0.75cqw;">
+              <div class="l-card anim-pop" style="--d:0.22s">
+                <div class="pill-head pill-green" style="font-size:0.98cqw">2. પાણીનું પ્રમાણ અને કેલિબ્રેશન</div>
+                <table class="mini-tbl" style="font-size:0.85cqw;">
+                  <thead><tr><th>પાકનો પ્રકાર</th><th>પાણી (લિટર/એકર)</th></tr></thead>
+                  <tbody>
+                    <tr><td>કપાસ, સોયાબીન, તુવેર</td><td>150 – 200 લિટર</td></tr>
+                    <tr><td>ઘઉં, જીરું, ચણા</td><td>100 – 150 લિટર</td></tr>
+                    <tr><td>શાકભાજી પાક</td><td>200 – 300 લિટર</td></tr>
+                    <tr><td>બાગાયત (કેરી, લીંબુ)</td><td>300 – 500 લિટર</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="l-card anim-pop" style="--d:0.35s">
+                <div class="pill-head pill-lime" style="font-size:0.98cqw">4. છંટકાવનો યોગ્ય સમય</div>
+                <ul class="bullet-list" style="gap:0.25cqw;">
+                  <li style="font-size:0.88cqw"><span class="b-dot">✓</span><span><strong>સવાર (7 થી 10 વાગ્યા):</strong> સર્વોત્તમ</span></li>
+                  <li style="font-size:0.88cqw"><span class="b-dot">✓</span><span><strong>સાંજ (4 થી 6 વાગ્યા):</strong> ઉપયોગી</span></li>
+                  <li style="font-size:0.88cqw"><span class="b-dot bad">✕</span><span><strong>બપોરે (10 થી 4) અને જોરદાર પવનમાં:</strong> ટાળવો</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Col 3 -->
+            <div style="display:flex; flex-direction:column; gap:0.75cqw;">
+              <div class="l-card anim-right" style="--d:0.28s">
+                <div class="pill-head pill-green" style="font-size:0.98cqw">5. છંટકાવ વખતે ધ્યાન રાખવા જેવી બાબતો</div>
+                <ul class="bullet-list" style="gap:0.25cqw;">
+                  <li style="font-size:0.85cqw"><span class="b-dot">✓</span><span>પાનની ઉપર અને નીચે બંને બાજુ સમાન છંટકાવ કરો.</span></li>
+                  <li style="font-size:0.85cqw"><span class="b-dot">✓</span><span>એકસરખી ગતિ અને યોગ્ય દબાણ (Pressure) રાખો.</span></li>
+                  <li style="font-size:0.85cqw"><span class="b-dot">✓</span><span>વરસાદની શક્યતા હોય તો છંટકાવ ન કરો.</span></li>
+                </ul>
+              </div>
+              <div class="l-card anim-right" style="--d:0.4s">
+                <div class="pill-head pill-lime" style="font-size:0.98cqw">7. છંટકાવ પછીની કાળજી</div>
+                <ul class="bullet-list" style="gap:0.25cqw;">
+                  <li style="font-size:0.85cqw"><span class="b-dot">✓</span><span>સ્પ્રેયર/પમ્પ, નોઝલ અને ફિલ્ટર સ્વચ્છ પાણીથી ધોઈ લો.</span></li>
+                  <li style="font-size:0.85cqw"><span class="b-dot">✓</span><span>ખાલી ડબ્બા/પેકેટને નદી, કુવા અથવા ખેતરમાં ન ફેંકો.</span></li>
+                </ul>
+              </div>
+              <div class="g-card anim-up" style="--d:0.5s">
+                <div class="pill-head pill-gold" style="font-size:0.95cqw">📈 મુખ્ય લાભ</div>
+                <p style="font-size:0.88cqw;">દવાની સંપૂર્ણ અસર, ઓછા ખર્ચમાં વધુ નિયંત્રણ, પાકમાં બળતરા (Phytotoxicity) ઘટે અને ઉત્પાદન-ગુણવત્તા વધે.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 16 (Thank You) ==================== -->
+        <section class="slide" data-title="આભાર">
+          <header class="slide-header anim-up" style="--d:0.05s">
+            <div class="logo-badge"><img src="./assets/logo.png" alt="Khedutpreneur" /></div>
+            <div class="slide-title-wrap"></div>
+            <div class="slide-num-pill">16 / 16</div>
+          </header>
+
+          <div class="ty-wrap">
+            <span class="ty-badge anim-pop" style="--d:0.15s">🙏 Khedutpreneur™ — ખેડૂત સભા</span>
+            <h1 class="ty-title anim-up" style="--d:0.28s">આભાર!</h1>
+            <p class="ty-msg anim-up" style="--d:0.42s">
+              તમે સૌ ખેડૂત સભામાં ઉપસ્થિત રહ્યા અને અમને શાંતિથી સાંભળ્યા<br/>તે બદલ હૃદયપૂર્વક આભાર!
+            </p>
+            <div class="ty-contact anim-pop" style="--d:0.58s">
+              <span>🌐 www.khedutpreneur.com</span>
+              <span>&bull;</span>
+              <span>📞 +91 7990375852 / +91 9898983824</span>
+              <span>&bull;</span>
+              <span>📍 Surka, Botad, Gujarat</span>
+            </div>
+          </div>
+        </section>
+
       </div>
 
       <!-- Presenter Dock -->
       <nav class="nav-dock" aria-label="Slide Navigation">
         <button class="nav-btn" id="prevBtn" title="Previous Slide (←)">‹ Prev</button>
         <div class="dots" id="dots"></div>
-        <span class="slide-counter" id="counter">1 / 9</span>
+        <span class="slide-counter" id="counter">1 / 16</span>
         <button class="nav-btn" id="nextBtn" title="Next Slide (→)">Next ›</button>
         <button class="nav-btn" id="replayBtn" title="Replay Slide Animation (R)">↻</button>
         <button class="nav-btn" id="fsBtn" title="Fullscreen (F)">⛶</button>
