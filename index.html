@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khedutpreneur™ — ખેડૂત સભા | Smart Soil &amp; Farming Presentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Gujarati:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-950: #04170c;
+      --bg-900: #072815;
+      --bg-800: #0d3e22;
+      --bg-700: #145731;
+      --lime: #97e849;
+      --lime-soft: #b6f279;
+      --gold: #f8de7e;
+      --gold-deep: #dfb33f;
+      --amber: #c79042;
+      --glass: rgba(10, 44, 24, 0.72);
+      --glass-light: rgba(242, 250, 243, 0.96);
+      --border-lime: rgba(151, 232, 73, 0.34);
+      --text-white: #ffffff;
+      --text-soft: #e3f3e6;
+      --text-dark: #102a19;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #020d07;
+      font-family: 'Anek Gujarati', 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-white);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    .deck-viewport {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #082313 0%, #020b06 100%);
+    }
+
+    /* 16:9 Stage */
+    .stage {
+      position: relative;
+      width: min(100vw, calc(100vh * 16 / 9));
+      height: min(100vh, calc(100vw * 9 / 16));
+      background: linear-gradient(145deg, var(--bg-950) 0%, var(--bg-900) 48%, #0a351d 100%);
+      overflow: hidden;
+      box-shadow: 0 30px 100px rgba(0, 0, 0, 0.8);
+      container-type: inline-size;
+    }
+
+    /* Ambient Orbs & Grid */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(5cqw);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.42;
+      animation: orbFloat 15s ease-in-out infinite alternate;
+    }
+    .orb-a { width: 38cqw; height: 38cqw; background: radial-gradient(circle, rgba(151, 232, 73, 0.24), transparent 70%); top: -12cqw; left: -8cqw; }
+    .orb-b { width: 42cqw; height: 42cqw; background: radial-gradient(circle, rgba(248, 222, 126, 0.14), transparent 70%); bottom: -14cqw; right: -10cqw; animation-delay: -7s; }
+    @keyframes orbFloat {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(2cqw, -1.8cqw) scale(1.07); }
+    }
+
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(151, 232, 73, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(151, 232, 73, 0.035) 1px, transparent 1px);
+      background-size: 3.4cqw 3.4cqw;
+      mask-image: radial-gradient(ellipse 85% 80% at 50% 45%, black 30%, transparent 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .particles { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+    .mote {
+      position: absolute; border-radius: 50%;
+      background: radial-gradient(circle, var(--gold), rgba(151, 232, 73, 0));
+      opacity: 0;
+      animation: riseMote linear infinite;
+    }
+    @keyframes riseMote {
+      0% { transform: translateY(0) scale(0.5); opacity: 0; }
+      20% { opacity: 0.45; }
+      80% { opacity: 0.3; }
+      100% { transform: translateY(-20cqw) scale(1.1); opacity: 0; }
+    }
+
+    /* Slides */
+    .slides-container {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      height: 100%;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 1.8cqw 3.2cqw 3.8cqw;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(2.5cqw) scale(0.985);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0) scale(1);
+    }
+
+    /* Shared Top Bar with Official Logo */
+    .slide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5cqw;
+      flex-shrink: 0;
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85cqw;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 0.42cqw 1.05cqw;
+      border-radius: 0.85cqw;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+      border: 0.1cqw solid rgba(151, 232, 73, 0.55);
+    }
+
+    .logo-badge img {
+      height: 2.35cqw;
+      width: auto;
+      display: block;
+    }
+
+    .logo-divider {
+      width: 0.09cqw;
+      height: 1.8cqw;
+      background: rgba(16, 42, 25, 0.2);
+    }
+
+    .logo-sub {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78cqw;
+      font-weight: 700;
+      color: #1c4a2a;
+      letter-spacing: 0.02em;
+    }
+
+    .slide-title-wrap {
+      flex: 1;
+      text-align: center;
+    }
+
+    .slide-title {
+      font-family: 'Anek Gujarati', sans-serif;
+      font-size: 2.55cqw;
+      font-weight: 800;
+      line-height: 1.12;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+    .slide-title .hl-lime { color: var(--lime); }
+    .slide-title .hl-gold { color: var(--gold); }
+
+    .slide-subtitle {
+      font-size: 1.12cqw;
+      font-weight: 600;
+      color: var(--gold);
+      margin-top: 0.18cqw;
+    }
+
+    .slide-num-pill {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85cqw;
+      font-weight: 700;
+      color: var(--lime-soft);
+      background: rgba(151, 232, 73, 0.12);
+      border: 0.09cqw solid rgba(151, 232, 73, 0.35);
+      padding: 0.35cqw 0.85cqw;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Animation Helpers (triggered when .slide.active) */
+    .anim-up { opacity: 0; transform: translateY(1.4cqw); }
+    .anim-pop { opacity: 0; transform: scale(0.9); }
+    .anim-left { opacity: 0; transform: translateX(-1.6cqw); }
+    .anim-right { opacity: 0; transform: translateX(1.6cqw); }
+
+    .slide.active .anim-up { animation: aUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0.1s) forwards; }
+    .slide.active .anim-pop { animation: aPop 0.6s cubic-bezier(0.34, 1.45, 0.64, 1) var(--d, 0.15s) forwards; }
+    .slide.active .anim-left { animation: aX 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0.15s) forwards; }
+    .slide.active .anim-right { animation: aX 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0.15s) forwards; }
+
+    @keyframes aUp { to { opacity: 1; transform: translateY(0); } }
+    @keyframes aPop { to { opacity: 1; transform: scale(1); } }
+    @keyframes aX { to { opacity: 1; transform: translateX(0); } }
+
+    /* Glass & Light Cards */
+    .g-card {
+      background: var(--glass);
+      border: 0.1cqw solid var(--border-lime);
+      border-radius: 1.05cqw;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      padding: 0.95cqw 1.15cqw;
+    }
+
+    .l-card {
+      background: var(--glass-light);
+      color: var(--text-dark);
+      border-radius: 1.05cqw;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      padding: 0.95cqw 1.15cqw;
+    }
+
+    .pill-head {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55cqw;
+      padding: 0.32cqw 1cqw;
+      border-radius: 999px;
+      font-size: 1.18cqw;
+      font-weight: 700;
+      margin-bottom: 0.55cqw;
+    }
+    .pill-lime { background: var(--lime); color: #092613; }
+    .pill-gold { background: var(--gold); color: #1d1604; }
+    .pill-orange { background: #c56218; color: #ffffff; }
+    .pill-green { background: #2d7a36; color: #ffffff; }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.38cqw;
+    }
+    .bullet-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5cqw;
+      font-size: 1.04cqw;
+      font-weight: 500;
+      line-height: 1.32;
+    }
+    .b-dot {
+      flex-shrink: 0;
+      width: 1.15cqw;
+      height: 1.15cqw;
+      border-radius: 50%;
+      background: var(--lime);
+      color: #072815;
+      font-size: 0.72cqw;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0.14cqw;
+    }
+    .b-dot.warn { background: #e8a328; color: #1a1002; }
+    .b-dot.bad { background: #df4b3c; color: #ffffff; }
+
+    /* ================= SLIDE 1 ================= */
+    .s1-hero { text-align: center; margin-top: 0.2cqw; }
+    .s1-title {
+      font-size: 5.5cqw;
+      font-weight: 800;
+      line-height: 1.05;
+      display: flex;
+      justify-content: center;
+      gap: 1.4cqw;
+    }
+    .s1-title .gold {
+      background: linear-gradient(120deg, #fff5c0, #f8de7e, #e5b742);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .s1-line {
+      width: 18cqw; height: 0.26cqw; margin: 0.2cqw auto 0;
+      border-radius: 99px;
+      background: linear-gradient(90deg, transparent, var(--lime), var(--gold), transparent);
+    }
+    .s1-cards {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.3cqw;
+      align-items: end;
+      padding: 0 1cqw;
+    }
+    .s1-card {
+      background: linear-gradient(165deg, rgba(16, 68, 37, 0.78), rgba(7, 34, 18, 0.88));
+      border: 0.11cqw solid rgba(151, 232, 73, 0.3);
+      border-radius: 1.2cqw;
+      padding: 1.2cqw 0.8cqw;
+      text-align: center;
+      transition: transform 0.3s ease, border-color 0.3s;
+    }
+    .s1-card:hover { transform: translateY(-0.5cqw); border-color: var(--gold); }
+    .s1-card.elev-1 { margin-bottom: 1.1cqw; }
+    .s1-card.elev-2 { margin-bottom: 2cqw; }
+    .s1-icon {
+      width: 4.1cqw; height: 4.1cqw; margin: 0 auto 0.65cqw;
+      border-radius: 1cqw;
+      background: rgba(151, 232, 73, 0.12);
+      border: 0.1cqw solid rgba(151, 232, 73, 0.35);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .s1-icon svg { width: 2.35cqw; height: 2.35cqw; }
+    .s1-card-title { font-size: 1.65cqw; font-weight: 700; color: #fff; }
+    .s1-card-sub { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.76cqw; font-weight: 700; color: var(--lime); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.15cqw; }
+    .s1-values {
+      display: flex; justify-content: center; align-items: center; gap: 1.2cqw;
+    }
+    .val-pill {
+      font-size: 1.48cqw; font-weight: 700;
+      padding: 0.35cqw 1.2cqw; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 0.09cqw solid rgba(255, 255, 255, 0.14);
+    }
+    .val-pill.gold { color: var(--gold); border-color: rgba(248, 222, 126, 0.45); background: rgba(248, 222, 126, 0.1); }
+    .mission-box {
+      display: flex; align-items: center; justify-content: center; gap: 1.8cqw;
+      max-width: 66cqw; margin: 0 auto;
+      padding: 0.9cqw 2.2cqw; border-radius: 1.15cqw;
+      background: rgba(12, 54, 29, 0.85);
+      border: 0.12cqw solid rgba(151, 232, 73, 0.48);
+    }
+    .mission-title { font-size: 1.72cqw; font-weight: 800; color: var(--gold); white-space: nowrap; padding-right: 1.6cqw; border-right: 0.12cqw solid rgba(255,255,255,0.25); }
+    .mission-txt { font-size: 1.28cqw; font-weight: 500; line-height: 1.4; }
+
+    /* ================= SLIDE 2 ================= */
+    .s2-flow {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: center;
+      gap: 1.6cqw;
+      margin: auto 0;
+      padding: 0 2cqw;
+    }
+    .s2-card {
+      text-align: center;
+      padding: 2cqw 1.4cqw;
+      border-radius: 1.4cqw;
+      background: linear-gradient(165deg, rgba(16, 68, 37, 0.78), rgba(7, 34, 18, 0.9));
+      border: 0.12cqw solid var(--border-lime);
+    }
+    .s2-icon-box {
+      width: 7.5cqw; height: 7.5cqw; margin: 0 auto 1.1cqw;
+      border-radius: 50%;
+      background: rgba(151, 232, 73, 0.12);
+      border: 0.14cqw solid var(--lime);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .s2-icon-box svg { width: 4.2cqw; height: 4.2cqw; }
+    .s2-step-tag { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.85cqw; font-weight: 700; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.35cqw; }
+    .s2-card h3 { font-size: 1.75cqw; font-weight: 700; margin-bottom: 0.4cqw; }
+    .s2-card p { font-size: 1.12cqw; color: var(--text-soft); line-height: 1.4; }
+    .s2-checks { display: flex; justify-content: center; gap: 0.7cqw; margin-top: 0.8cqw; }
+    .s2-chk {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.05cqw; font-weight: 700;
+      background: rgba(151, 232, 73, 0.18); border: 0.09cqw solid var(--lime);
+      padding: 0.25cqw 0.75cqw; border-radius: 0.5cqw; color: #fff;
+    }
+    .flow-arrow { font-size: 2.4cqw; color: var(--lime); font-weight: 800; }
+
+    /* ================= SLIDE 3 ================= */
+    .s3-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.3cqw;
+      margin: auto 0;
+      align-items: center;
+    }
+    .s3-item {
+      text-align: center;
+      padding: 1.8cqw 1cqw 1.4cqw;
+      border-radius: 1.3cqw;
+      background: var(--glass);
+      border: 0.12cqw solid var(--border-lime);
+    }
+    .s3-circle {
+      width: 6.8cqw; height: 6.8cqw; margin: 0 auto 1cqw;
+      border-radius: 50%;
+      background: #082915;
+      border: 0.2cqw solid var(--lime);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 24px rgba(151, 232, 73, 0.2);
+    }
+    .s3-circle svg { width: 3.6cqw; height: 3.6cqw; }
+    .s3-label {
+      display: inline-block;
+      background: var(--lime);
+      color: #072815;
+      font-size: 1.38cqw;
+      font-weight: 800;
+      padding: 0.3cqw 1.1cqw;
+      border-radius: 999px;
+      margin-bottom: 0.55cqw;
+    }
+    .s3-desc { font-size: 1.02cqw; color: var(--text-soft); line-height: 1.35; }
+
+    /* ================= SLIDE 4 (pH) ================= */
+    .s4-top {
+      display: grid;
+      grid-template-columns: 1fr 1.65fr 1.05fr;
+      gap: 1.1cqw;
+    }
+    .ph-bar-wrap { margin: 0.7cqw 0 0.55cqw; }
+    .ph-labels { display: flex; justify-content: space-between; font-size: 0.98cqw; font-weight: 700; margin-bottom: 0.35cqw; text-align: center; }
+    .ph-rainbow {
+      height: 1.9cqw;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #df4b3c 0%, #f09c38 25%, #e5db45 45%, #78c845 58%, #47b08a 75%, #4d79d6 100%);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 1cqw;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.98cqw; font-weight: 800; color: #091c0f;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.25);
+    }
+    .ph-ranges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6cqw; margin-top: 0.55cqw; text-align: center; }
+    .ph-rbox {
+      background: rgba(255,255,255,0.06); border: 0.08cqw solid rgba(255,255,255,0.16);
+      border-radius: 0.65cqw; padding: 0.4cqw 0.45cqw;
+      font-size: 0.88cqw; line-height: 1.3;
+    }
+    .ph-rbox strong { display: block; font-size: 0.98cqw; color: var(--gold); }
+    .s4-bottom {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 1.1cqw;
+      align-items: stretch;
+    }
+    .ph-meter-chip {
+      align-self: center;
+      background: #0c3b20;
+      border: 0.16cqw solid var(--lime);
+      border-radius: 1.1cqw;
+      padding: 1cqw 0.9cqw;
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.4);
+    }
+    .ph-meter-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2.1cqw; font-weight: 800; color: var(--lime); }
+    .ph-meter-lbl { font-size: 0.85cqw; color: var(--gold); font-weight: 700; }
+
+    /* ================= SLIDE 5 (Home pH) ================= */
+    .s5-grid {
+      display: grid;
+      grid-template-columns: 1.32fr 1fr;
+      gap: 1.2cqw;
+      flex: 1;
+      min-height: 0;
+      margin-top: 0.6cqw;
+    }
+    .s5-left { display: flex; flex-direction: column; gap: 0.75cqw; }
+    .test-flow {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.6cqw;
+      margin-top: 0.2cqw;
+    }
+    .tf-step {
+      flex: 1; text-align: center;
+      background: rgba(16, 68, 37, 0.08);
+      border: 0.08cqw solid rgba(16, 68, 37, 0.18);
+      border-radius: 0.65cqw; padding: 0.45cqw 0.4cqw;
+      font-size: 0.94cqw; font-weight: 700;
+    }
+    .tf-result {
+      flex: 1.35;
+      background: #e5f5d9; border-left: 0.25cqw solid #2d7a36;
+      border-radius: 0.55cqw; padding: 0.45cqw 0.65cqw;
+      font-size: 0.96cqw; font-weight: 700; color: #102a19;
+    }
+    .s5-bottom-left { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85cqw; flex: 1; }
+    .mini-tbl { width: 100%; border-collapse: collapse; font-size: 0.92cqw; margin-top: 0.3cqw; }
+    .mini-tbl th { background: #145731; color: #fff; text-align: left; padding: 0.32cqw 0.5cqw; }
+    .mini-tbl td { padding: 0.32cqw 0.5cqw; border-bottom: 1px solid rgba(16, 42, 25, 0.12); font-weight: 600; }
+
+    .weed-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75cqw; margin-top: 0.5cqw; }
+    .weed-box { border-radius: 0.8cqw; padding: 0.65cqw 0.75cqw; }
+    .weed-acid { background: #fdf0d5; color: #3d2405; border: 0.09cqw solid #e5b742; }
+    .weed-base { background: #e1f2fb; color: #092c40; border: 0.09cqw solid #6fb8e0; }
+    .weed-head { font-size: 0.95cqw; font-weight: 800; margin-bottom: 0.45cqw; line-height: 1.25; }
+    .weed-item {
+      background: rgba(255,255,255,0.72); border-radius: 0.5cqw;
+      padding: 0.38cqw 0.55cqw; margin-bottom: 0.38cqw;
+      font-size: 0.96cqw; font-weight: 700;
+    }
+    .weed-item span { display: block; font-size: 0.78cqw; font-weight: 600; opacity: 0.78; font-style: italic; }
+
+    /* ================= SLIDE 6 (Crops pH) ================= */
+    .crops-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.75cqw;
+      margin: 0.5cqw 0;
+    }
+    .crop-card {
+      background: rgba(246, 252, 247, 0.96);
+      color: #0e2917;
+      border-radius: 0.85cqw;
+      padding: 0.65cqw 0.45cqw;
+      text-align: center;
+      border: 0.1cqw solid rgba(151, 232, 73, 0.45);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+      transition: transform 0.25s ease;
+    }
+    .crop-card:hover { transform: translateY(-0.35cqw); }
+    .crop-emoji { font-size: 2.1cqw; line-height: 1.1; margin-bottom: 0.25cqw; }
+    .crop-name { font-size: 1.25cqw; font-weight: 800; color: #0c351b; margin-bottom: 0.25cqw; }
+    .crop-ph {
+      display: inline-block;
+      background: #145731; color: #ffffff;
+      font-size: 0.88cqw; font-weight: 700;
+      padding: 0.22cqw 0.5cqw; border-radius: 0.45cqw;
+    }
+    .s6-bottom { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.1cqw; }
+    .range-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.55cqw; margin-top: 0.35cqw; }
+    .rp { padding: 0.45cqw; border-radius: 0.6cqw; text-align: center; font-size: 0.88cqw; font-weight: 700; color: #102a19; }
+
+    /* ================= SLIDE 7 & 8 (EC & TDS) ================= */
+    .s7-top {
+      display: grid;
+      grid-template-columns: 0.95fr 1.3fr 1.15fr;
+      gap: 1cqw;
+      margin-top: 0.35cqw;
+    }
+    .data-tbl { width: 100%; border-collapse: collapse; font-size: 0.95cqw; }
+    .data-tbl th { background: #145731; color: var(--gold); padding: 0.36cqw 0.55cqw; text-align: left; font-weight: 700; }
+    .data-tbl td { padding: 0.36cqw 0.55cqw; border-bottom: 1px solid rgba(255,255,255,0.12); font-weight: 500; }
+    .data-tbl tr:last-child td { border-bottom: none; }
+    .val-badge { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: var(--gold); white-space: nowrap; }
+
+    .s7-bottom {
+      display: grid;
+      grid-template-columns: 2.15fr 1fr;
+      gap: 1cqw;
+    }
+    .tips-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5cqw 1.1cqw;
+    }
+    .tip-item { font-size: 0.96cqw; line-height: 1.32; color: #102a19; }
+    .tip-item strong { color: #0e4a24; }
+    .takeaway-box {
+      display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+      background: linear-gradient(155deg, rgba(18, 78, 42, 0.88), rgba(8, 38, 20, 0.95));
+      border: 0.14cqw solid var(--lime);
+      border-radius: 1.05cqw;
+      padding: 1cqw;
+      font-size: 1.14cqw;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--gold);
+    }
+
+    /* ================= SLIDE 9 (Organic Carbon) ================= */
+    .s9-top {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr 1.05fr;
+      gap: 1cqw;
+      margin-top: 0.3cqw;
+    }
+    .s9-bottom {
+      display: grid;
+      grid-template-columns: 1fr 2.1fr;
+      gap: 1cqw;
+    }
+    .oc-cycle {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.45cqw;
+      margin-top: 0.45cqw;
+    }
+    .oc-step {
+      flex: 1; text-align: center; background: #e8f5e3; color: #0e2d19;
+      border-radius: 0.65cqw; padding: 0.55cqw 0.4cqw;
+      font-size: 0.88cqw; font-weight: 700; line-height: 1.25;
+    }
+    .oc-7 {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.55cqw;
+      margin-top: 0.35cqw;
+    }
+    .oc-card {
+      background: #f1f9ef; color: #0e2d19;
+      border-radius: 0.7cqw; padding: 0.55cqw 0.35cqw;
+      text-align: center; border: 0.08cqw solid #a4d962;
+    }
+    .oc-card strong { display: block; font-size: 0.92cqw; color: #124d26; margin-bottom: 0.2cqw; }
+    .oc-card span { font-size: 0.78cqw; font-weight: 500; line-height: 1.22; display: block; }
+    .s9-footer {
+      text-align: center;
+      background: rgba(12, 54, 29, 0.88);
+      border: 0.11cqw solid var(--lime);
+      border-radius: 999px;
+      padding: 0.45cqw 1.6cqw;
+      font-size: 1.05cqw;
+      font-weight: 700;
+      color: var(--gold);
+      margin: 0 auto;
+    }
+
+    /* ================= PRESENTER NAVIGATION BAR ================= */
+    .nav-dock {
+      position: absolute;
+      bottom: 0.85cqw;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 0.7cqw;
+      background: rgba(4, 23, 12, 0.86);
+      border: 0.09cqw solid rgba(151, 232, 73, 0.35);
+      border-radius: 999px;
+      padding: 0.38cqw 0.85cqw;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .nav-btn {
+      background: rgba(151, 232, 73, 0.14);
+      color: #ffffff;
+      border: 0.08cqw solid rgba(151, 232, 73, 0.35);
+      border-radius: 999px;
+      padding: 0.32cqw 0.85cqw;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85cqw;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .nav-btn:hover { background: var(--lime); color: #051c0e; }
+    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .dots { display: flex; align-items: center; gap: 0.4cqw; padding: 0 0.3cqw; }
+    .dot {
+      width: 0.58cqw; height: 0.58cqw;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .dot.active { width: 1.8cqw; background: var(--lime); }
+
+    .slide-counter {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82cqw;
+      font-weight: 700;
+      color: var(--gold);
+      min-width: 3.2cqw;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-viewport">
+    <div class="stage">
+      <div class="orb orb-a"></div>
+      <div class="orb orb-b"></div>
+      <div class="grid-overlay"></div>
+      <div class="particles" id="particles"></div>
+
+      <div class="slides-container" id="slidesContainer">
+
+        <!-- ==================== SLIDE 1 ==================== -->
+        <section class="slide active" data-title="ખેડૂત સભા">
+          <header class="slide-header anim-up" style="--d:0.05s">
+            <div class="logo-badge">
+              <img src="./assets/logo.png" alt="Khedutpreneur Logo" />
+              <span class="logo-divider"></span>
+              <span class="logo-sub">Consultancy Farming &bull; Urban Garden &bull; Organic Food Product</span>
+            </div>
+            <div class="slide-num-pill">01 / 09</div>
+          </header>
+
+          <div class="s1-hero anim-up" style="--d:0.18s">
+            <h1 class="s1-title">
+              <span>ખેડૂત</span>
+              <span class="gold">સભા</span>
+            </h1>
+            <div class="s1-line"></div>
+          </div>
+
+          <div class="s1-cards">
+            <div class="s1-card anim-pop" style="--d:0.3s">
+              <div class="s1-icon">
+                <svg viewBox="0 0 48 48" fill="none"><path d="M8 34 Q24 18 40 34 Z" fill="#c79042" stroke="#f8de7e" stroke-width="2"/><path d="M19 25 L19 14 M28 24 L31 12" stroke="#97e849" stroke-width="2.5" stroke-linecap="round"/></svg>
+              </div>
+              <div class="s1-card-title">માટી</div>
+              <div class="s1-card-sub">Soil Health</div>
+            </div>
+            <div class="s1-card elev-1 anim-pop" style="--d:0.42s">
+              <div class="s1-icon">
+                <svg viewBox="0 0 48 48" fill="none"><path d="M24 8 C12 22, 11 36, 24 38 C37 36, 36 22, 24 8 Z" stroke="#f8de7e" stroke-width="2.4" fill="rgba(151,232,73,0.12)"/><path d="M19 28 Q22 33 27 31" stroke="#97e849" stroke-width="2.2" stroke-linecap="round"/></svg>
+              </div>
+              <div class="s1-card-title">પાણી</div>
+              <div class="s1-card-sub">Water Care</div>
+            </div>
+            <div class="s1-card elev-2 anim-pop" style="--d:0.54s">
+              <div class="s1-icon">
+                <svg viewBox="0 0 48 48" fill="none"><line x1="24" y1="38" x2="24" y2="18" stroke="#97e849" stroke-width="2.6" stroke-linecap="round"/><path d="M24 23 C12 12, 8 24, 24 27" stroke="#f8de7e" stroke-width="2.3" fill="rgba(248,222,126,0.15)"/><path d="M24 23 C36 12, 40 24, 24 27" stroke="#f8de7e" stroke-width="2.3" fill="rgba(248,222,126,0.15)"/></svg>
+              </div>
+              <div class="s1-card-title">પોષણ</div>
+              <div class="s1-card-sub">Nutrition</div>
+            </div>
+            <div class="s1-card elev-1 anim-pop" style="--d:0.66s">
+              <div class="s1-icon">
+                <svg viewBox="0 0 48 48" fill="none"><path d="M24 8 L37 14 L37 25 C37 33, 24 39, 24 39 C24 39, 11 33, 11 25 L11 14 Z" stroke="#f8de7e" stroke-width="2.3" fill="rgba(151,232,73,0.1)"/><circle cx="24" cy="23" r="4.5" fill="#97e849"/></svg>
+              </div>
+              <div class="s1-card-title">સંરક્ષણ</div>
+              <div class="s1-card-sub">Protection</div>
+            </div>
+            <div class="s1-card anim-pop" style="--d:0.78s">
+              <div class="s1-icon">
+                <svg viewBox="0 0 48 48" fill="none"><rect x="10" y="27" width="6" height="11" rx="1.5" fill="#c79042"/><rect x="21" y="21" width="6" height="17" rx="1.5" fill="#97e849"/><rect x="32" y="14" width="6" height="24" rx="1.5" fill="#f8de7e"/><path d="M10 21 L23 14 L37 8" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/></svg>
+              </div>
+              <div class="s1-card-title">ઉત્પાદન</div>
+              <div class="s1-card-sub">Production</div>
+            </div>
+          </div>
+
+          <div class="s1-values anim-up" style="--d:0.9s">
+            <span class="val-pill">જ્ઞાન</span>
+            <span class="val-pill">વિજ્ઞાન</span>
+            <span class="val-pill">માર્ગદર્શન</span>
+            <span class="val-pill gold">સમૃદ્ધ ખેતી</span>
+          </div>
+
+          <div class="mission-box anim-up" style="--d:1.05s">
+            <div class="mission-title">🎯 અમારું મિશન</div>
+            <div class="mission-txt">ગુજરાતના ખેડૂતોને વૈજ્ઞાનિક, ટકાઉ અને નફાકારક ખેતી તરફ માર્ગદર્શન આપવું.</div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 2 ==================== -->
+        <section class="slide" data-title="જમીનને સમજો">
+          <header class="slide-header anim-up" style="--d:0.05s">
+            <div class="logo-badge"><img src="./assets/logo.png" alt="Khedutpreneur" /></div>
+            <div class="slide-title-wrap">
+              <h2 class="slide-title">ખાતર નાખતા પહેલાં <span class="hl-lime">જમીનને સમજો!</span></h2>
+              <div class="slide-subtitle">Know Your Soil, Grow Better Crops</div>
+            </div>
+            <div class="slide-num-pill">02 / 09</div>
+          </header>
+
+          <div class="s2-flow">
+            <div class="s2-card anim-pop" style="--d:0.2s">
+              <div class="s2-icon-box">
+                <svg viewBox="0 0 64 64" fill="none"><circle cx="28" cy="28" r="18" stroke="#97e849" stroke-width="3.5" fill="rgba(199,144,66,0.22)"/><line x1="41" y1="41" x2="56" y2="56" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/><path d="M28 28 L28 16 M28 22 C21 16, 19 23, 28 24 M28 22 C35 16, 37 23, 28 24" stroke="#f8de7e" stroke-width="2.5" stroke-linecap="round"/></svg>
+              </div>
+              <div class="s2-step-tag">Step 01</div>
+              <h3>જમીનનું નિરીક્ષણ</h3>
+              <p>માટી, મૂળ અને જમીનની જીવંતતાની પ્રાથમિક તપાસ</p>
+            </div>
+
+            <div class="flow-arrow anim-up" style="--d:0.35s">➜</div>
+
+            <div class="s2-card anim-pop" style="--d:0.45s">
+              <div class="s2-icon-box">
+                <svg viewBox="0 0 64 64" fill="none"><rect x="16" y="10" width="32" height="44" rx="5" stroke="#ffffff" stroke-width="3"/><rect x="24" y="6" width="16" height="8" rx="3" fill="#97e849"/><path d="M23 26 L27 30 L34 22 M23 36 L27 40 L34 32 M23 46 L27 50 L34 42" stroke="#97e849" stroke-width="2.5" stroke-linecap="round"/></svg>
+              </div>
+              <div class="s2-step-tag">Step 02</div>
+              <h3>Soil Test (માટી પરીક્ષણ)</h3>
+              <div class="s2-checks">
+                <span class="s2-chk">✓ pH</span>
+                <span class="s2-chk">✓ NPK</span>
+                <span class="s2-chk">✓ OC</span>
+              </div>
+            </div>
+
+            <div class="flow-arrow anim-up" style="--d:0.6s">➜</div>
+
+            <div class="s2-card anim-pop" style="--d:0.7s">
+              <div class="s2-icon-box">
+                <svg viewBox="0 0 64 64" fill="none"><path d="M18 22 L46 22 L50 52 L14 52 Z" stroke="#ffffff" stroke-width="3" fill="rgba(151,232,73,0.16)"/><circle cx="46" cy="20" r="10" fill="#97e849"/><path d="M41 20 L45 24 L52 16" stroke="#072815" stroke-width="3" stroke-linecap="round"/></svg>
+              </div>
+              <div class="s2-step-tag">Step 03</div>
+              <h3>ચોક્કસ ખાતર ભલામણ</h3>
+              <p>જરૂર મુજબ યોગ્ય ખાતર અને ઓછો ખર્ચ, વધુ ઉત્પાદન</p>
+            </div>
+          </div>
+
+          <div class="mission-box anim-up" style="--d:0.85s">
+            <div class="mission-title">💡 મુખ્ય સંદેશ</div>
+            <div class="mission-txt">વધુ ખાતર નહીં, પરંતુ માટી પરીક્ષણ આધારિત સાચું પોષણ જ સમૃદ્ધ ખેતીની ચાવી છે.</div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 3 ==================== -->
+        <section class="slide" data-title="જમીનના 5 પરિમાણો">
+          <header class="slide-header anim-up" style="--d:0.05s">
+            <div class="logo-badge"><img src="./assets/logo.png" alt="Khedutpreneur" /></div>
+            <div class="slide-title-wrap">
+              <h2 class="slide-title">જમીનનો <span class="hl-gold">pH, EC, TDS, Organic Carbon</span> અને <span class="hl-lime">પોષક તત્વો</span></h2>
+            </div>
+            <div class="slide-num-pill">03 / 09</div>
+          </header>
+
+          <div class="s3-grid">
+            <div class="s3-item anim-pop" style="--d:0.2s">
+              <div class="s3-circle">
+                <svg viewBox="0 0 48 48" fill="none"><path d="M8 32 A16 16 0 0 1 40 32" stroke="#97e849" stroke-width="4" stroke-linecap="round"/><line x1="24" y1="32" x2="32" y2="18" stroke="#f8de7e" stroke-width="3" stroke-linecap="round"/></svg>
+              </div>
+              <span class="s3-label">pH</span>
+              <p class="s3-desc">જમીનની આંબલતા અને ક્ષારિયતાનું માપ</p>
+            </div>
+            <div class="s3-item anim-pop" style="--d:0.32s">
+              <div class="s3-circle">
+                <svg viewBox="0 0 48 48" fill="none"><rect x="19" y="10" width="10" height="16" rx="2" stroke="#f8de7e" stroke-width="2.5"/><line x1="24" y1="26" x2="24" y2="38" stroke="#97e849" stroke-width="3"/><path d="M10 36 Q24 30 38 36" stroke="#ffffff" stroke-width="2"/></svg>
+              </div>
+              <span class="s3-label">EC</span>
+              <p class="s3-desc">દ્રાવ્ય ક્ષાર (Electrical Conductivity)</p>
+            </div>
+            <div class="s3-item anim-pop" style="--d:0.44s">
+              <div class="s3-circle">
+                <svg viewBox="0 0 48 48" fill="none"><rect x="15" y="10" width="18" height="28" rx="4" stroke="#ffffff" stroke-width="2.5"/><rect x="19" y="14" width="10" height="8" fill="#97e849"/><circle cx="24" cy="30" r="2.5" fill="#f8de7e"/></svg>
+              </div>
+              <span class="s3-label">TDS</span>
+              <p class="s3-desc">કુલ દ્રાવ્ય ક્ષારોનું પ્રમાણ (ppm)</p>
+            </div>
+            <div class="s3-item anim-pop" style="--d:0.56s">
+              <div class="s3-circle">
+                <svg viewBox="0 0 48 48" fill="none"><path d="M10 34 Q24 20 38 34 Z" fill="#c79042"/><line x1="24" y1="26" x2="24" y2="12" stroke="#97e849" stroke-width="2.5"/><path d="M24 16 C17 10, 14 18, 24 20 M24 16 C31 10, 34 18, 24 20" stroke="#f8de7e" stroke-width="2"/></svg>
+              </div>
+              <span class="s3-label">Organic Carbon</span>
+              <p class="s3-desc">જમીનની જીવંતતા અને ઉર્વરતાનો આધાર</p>
+            </div>
+            <div class="s3-item anim-pop" style="--d:0.68s">
+              <div class="s3-circle">
+                <svg viewBox="0 0 48 48" fill="none"><polygon points="24,8 32,13 32,22 24,27 16,22 16,13" stroke="#97e849" stroke-width="2.2"/><polygon points="15,24 23,29 23,38 15,43 7,38 7,29" stroke="#f8de7e" stroke-width="2.2"/><polygon points="33,24 41,29 41,38 33,43 25,38 25,29" stroke="#ffffff" stroke-width="2.2"/></svg>
+              </div>
+              <span class="s3-label">પોષક તત્વો</span>
+              <p class="s3-desc">મુખ્ય તત્વો (N, P, K) અને સૂક્ષ્મ તત્વો</p>
+            </div>
+          </div>
+
+          <div class="mission-box anim-up" style="--d:0.82s">
+            <div class="mission-title">🌱 સંપૂર્ણ માટી સ્વાસ્થ્ય</div>
+            <div class="mission-txt">આ પાંચેય પરિમાણો સંતુલિત હોય તો જ છોડ પૂરતું પોષણ લઈ શકે છે અને શ્રેષ્ઠ ઉત્પાદન મળે છે.</div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 4 (pH) ==================== -->
+        <section class="slide" data-title="જમીનની pH">
+          <header class="slide-header anim-up" style="--d:0.05s">
+            <div class="logo-badge"><img src="./assets/logo.png" alt="Khedutpreneur" /></div>
+            <div class="slide-title-wrap">
+              <h2 class="slide-title">જમીનની <span class="hl-lime">pH (પી-એચ)</span></h2>
+            </div>
+            <div class="slide-num-pill">04 / 09</div>
+          </header>
+
+          <div class="s4-top">
+            <div class="g-card anim-left" style="--d:0.15s">
+              <div class="pill-head pill-lime">🧪 pH શું છે?</div>
+              <p style="font-size:1.12cqw; line-height:1.45; font-weight:500;">
+                જમીનની આંબલતા (<strong>Acidity</strong>) કે ક્ષારિયતા (<strong>Alkalinity</strong>) માપવાનું પ્રમાણ એટલે જમીનનો <strong>pH</strong>.
+              </p>
+            </div>
+
+            <div class="g-card anim-pop" style="--d:0.25s">
+              <div style="text-align:center"><span class="pill-head pill-gold">જમીનની pH કેવી હોય?</span></div>
+              <div class="ph-bar-wrap">
+                <div class="ph-labels">
+                  <span style="color:#ff8a7a">એસિડિક (આમલિય)</span>
+                  <span style="color:#97e849">સામાન્ય (સંતુલિત)</span>
+                  <span style="color:#85b7ff">બેઝિક (ક્ષારિય)</span>
+                </div>
+                <div class="ph-rainbow">
+                  <span>4.0</span><span>5.0</span><span>6.0</span><span>7.0</span><span>8.0</span><span>9.0</span><span>10.0</span>
+                </div>
+                <div class="ph-ranges">
+                  <div class="ph-rbox"><strong>pH &lt; 6.5</strong>(એસિડિક જમીન)</div>
+                  <div class="ph-rbox" style="border-color:var(--lime)"><strong>pH 6.5 – 7.5</strong>(આદર્શ – મોટાભાગના પાક માટે ઉત્તમ)</div>
+                  <div class="ph-rbox"><strong>pH &gt; 7.5</strong>(બેઝિક જમીન)</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="g-card anim-right" style="--d:0.35s">
+              <div class="pill-head pill-lime">🌱 યોગ્ય pHનું મહત્વ</div>
+              <ul class="bullet-list">
+                <li><span class="b-dot">✓</span><span>પોષક તત્વોની ઉપલબ્ધતા વધે છે.</span></li>
+                <li><span class="b-dot">✓</span><span>ખાતરનો સારો ઉપયોગ થાય છે.</span></li>
+                <li><span class="b-dot">✓</span><span>મૂળનો વિકાસ મજબૂત થાય છે.</span></li>
+                <li><span class="b-dot">✓</span><span>પાકની વૃદ્ધિ અને ઉત્પાદન વધે છે.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="s4-bottom">
+            <div class="l-card anim-up" style="--d:0.45s">
+              <div class="pill-head pill-orange">જમીન એસિડિક હોય (pH &lt; 6.5) તો શું કરવું?</div>
+              <ul class="bullet-list">
+                <li><span class="b-dot">✓</span><span>ચૂનો (Limestone) અથવા ડોલોમાઈટનો ઉપયોગ કરો.</span></li>
+                <li><span class="b-dot">✓</span><span>સારી માત્રામાં ગોબર ખાતર, કંપોસ્ટ / વર્મીકંપોસ્ટ ઉમેરો.</span></li>
+                <li><span class="b-dot">✓</span><span>pH નિયમિત રીતે ચેક કરો અને ધીમે ધીમે સંતુલિત કરો.</span></li>
+              </ul>
+            </div>
+
+            <div class="ph-meter-chip anim-pop" style="--d:0.55s">
+              <div class="ph-meter-lbl">આદર્શ pH</div>
+              <div class="ph-meter-val">6.8</div>
+              <div style="font-size:0.82cqw; color:var(--text-soft)">સંતુલિત</div>
+            </div>
+
+            <div class="l-card anim-up" style="--d:0.62s">
+              <div class="pill-head pill-green">જમીન બેઝિક હોય (pH &gt; 7.5) તો શું કરવું?</div>
+              <ul class="bullet-list">
+                <li><span class="b-dot">✓</span><span>સજીવ પદાર્થ વધારવું (ગોબર ખાતર, કંપોસ્ટ, ગ્રીન મેન્યોર).</span></li>
+                <li><span class="b-dot">✓</span><span>ગંધક (Sulphur) અથવા એસિડિક ખાતરોનો (જેમ કે SSP) ઉપયોગ કરો.</span></li>
+                <li><span class="b-dot">✓</span><span>ઉચ્ચ બાઈકાર્બોનેટ ધરાવતા પાણીનો વપરાશ નિયંત્રીત કરો.</span></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 5 (Home pH) ==================== -->
+        <section class="slide" data-title="ઘરેલુ pH પરીક્ષણ">
+          <header class="slide-header anim-up" style="--d:0.05s">
+            <div class="logo-badge"><img src="./assets/logo.png" alt="Khedutpreneur" /></div>
+            <div class="slide-title-wrap">
+              <h2 class="slide-title">ઘરેલુ ઉપચારથી જમીનની <span class="hl-lime">pH કેવી રીતે ખબર પડે?</span></h2>
+            </div>
+            <div class="slide-num-pill">05 / 09</div>
+          </header>
+
+          <div class="s5-grid">
+            <div class="s5-left">
+              <div class="l-card anim-left" style="--d:0.15s">
+                <div class="pill-head pill-lime">પદ્ધતિ - 1 (વિનેગર ટેસ્ટ)</div>
+                <div class="test-flow">
+                  <div class="tf-step">માટીનો નમૂનો<br/><small>(સુકી, ખારીલી)</small></div>
+                  <strong>+</strong>
+                  <div class="tf-step">વિનેગર<br/><small>(સિરકો)</small></div>
+                  <strong>➜</strong>
+                  <div class="tf-result">✓ જો ફીણ (બબલ) થાય તો જમીન <strong>બેઝિક (ક્ષારિય)</strong> છે.</div>
+                </div>
+              </div>
+
+              <div class="l-card anim-left" style="--d:0.28s">
+                <div class="pill-head pill-green">પદ્ધતિ - 2 (બેકિંગ સોડા ટેસ્ટ)</div>
+                <div class="test-flow">
+                  <div class="tf-step">માટીનો નમૂનો<br/><small>(સુકી, ખારીલી)</small></div>
+                  <strong>+</strong>
+                  <div class="tf-step">બેકિંગ સોડા<br/><small>(ખાવાનો સોડા)</small></div>
+                  <strong>+</strong>
+                  <div class="tf-step">પાણી</div>
+                  <strong>➜</strong>
+                  <div class="tf-result">✓ જો ફીણ (બબલ) થાય તો જમીન <strong>એસિડિક (આમલિય)</strong> છે.</div>
+                </div>
+              </div>
+
+              <div class="s5-bottom-left">
+                <div class="l-card anim-up" style="--d:0.4s">
+                  <div class="pill-head pill-lime" style="font-size:1.05cqw">🧪 પરિણામની સમજ</div>
+                  <table class="mini-tbl">
+                    <thead><tr><th>ટેસ્ટનું પરિણામ</th><th>જમીનની સ્થિતિ</th></tr></thead>
+                    <tbody>
+                      <tr><td>વિનેગરમાં ફીણ થાય</td><td>બેઝિક (ક્ષારિય) જમીન (pH &gt; 7.5)</td></tr>
+                      <tr><td>બેકિંગ સોડામાં ફીણ થાય</td><td>એસિડિક (આમલિય) જમીન (pH &lt; 6.5)</td></tr>
+                      <tr><td>બંનેમાં ફીણ ના થાય</td><td>સામાન્ય / સંતુલિત જમીન (pH 6.5 – 7.5)</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="l-card anim-up" style="--d:0.5s">
+                  <div class="pill-head pill-gold" style="font-size:1.05cqw">💡 મહત્વની નોંધ</div>
+                  <ul class="bullet-list">
+                    <li style="font-size:0.94cqw"><span class="b-dot">✓</span><span>આ ઘરેલું પદ્ધતિ માત્ર અંદાજ માટે છે.</span></li>
+                    <li style="font-size:0.94cqw"><span class="b-dot">✓</span><span>ચોક્કસ pH જાણવા માટે Soil pH Meter અથવા લેબ ટેસ્ટ વધુ વિશ્વસનીય છે.</span></li>
+                    <li style="font-size:0.94cqw"><span class="b-dot">✓</span><span>નિયમિત માટી પરીક્ષણથી યોગ્ય ખાતર અને માટીની સુધારણા કરી શકાય છે.</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="l-card anim-right" style="--d:0.35s">
+              <div class="pill-head pill-green">🌿 જમીનમાં ઉગતા ઘાસ પરથી pH ની ઓળખ</div>
+              <div class="weed-cols">
+                <div class="weed-box weed-acid">
+                  <div class="weed-head">એસિડિક જમીનમાં (pH &lt; 6.5) સામાન્ય રીતે આવા ઘાસ વધુ જોવા મળે:</div>
+                  <div class="weed-item">આંબલીયો <span>(Oxalis)</span></div>
+                  <div class="weed-item">ભૂમિ આમલા <span>(Phyllanthus)</span></div>
+                  <div class="weed-item">ભૂઈ આમળી <span>(Euphorbia)</span></div>
+                  <div class="weed-item">ખટમીઠી ઘાસ <span>(Imperata)</span></div>
+                </div>
+                <div class="weed-box weed-base">
+                  <div class="weed-head">બેઝિક જમીનમાં (pH &gt; 7.5) સામાન્ય રીતે આવા ઘાસ વધુ જોવા મળે:</div>
+                  <div class="weed-item">કરંખણીયો <span>(Purslane)</span></div>
+                  <div class="weed-item">કાંકરચી <span>(Trianthema)</span></div>
+                  <div class="weed-item">દૂબ ઘાસ <span>(Cynodon)</span></div>
+                  <div class="weed-item">મખમલી ઘાસ <span>(Cenchrus)</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 6 (Crops pH) ==================== -->
+        <section class="slide" data-title="પાકો માટે pH">
+          <header class="slide-header anim-up" style="--d:0.05s">
+            <div class="logo-badge"><img src="./assets/logo.png" alt="Khedutpreneur" /></div>
+            <div class="slide-title-wrap">
+              <h2 class="slide-title">ગુજરાતના મુખ્ય પાકો માટે <span class="hl-lime">યોગ્ય જમીનનો pH</span></h2>
+              <div class="slide-subtitle">વિવિધ પાકો માટે શ્રેષ્ઠ જમીનનો pH (આદર્શ રેન્જ)</div>
+            </div>
+            <div class="slide-num-pill">06 / 09</div>
+          </header>
+
+          <div class="crops-grid">
+            <div class="crop-card anim-pop" style="--d:0.12s"><div class="crop-emoji">☁️</div><div class="crop-name">કપાસ</div><span class="crop-ph">યોગ્ય pH : 6.0 – 7.5</span></div>
+            <div class="crop-card anim-pop" style="--d:0.16s"><div class="crop-emoji">🥜</div><div class="crop-name">મગફળી</div><span class="crop-ph">યોગ્ય pH : 6.0 – 7.0</span></div>
+            <div class="crop-card anim-pop" style="--d:0.20s"><div class="crop-emoji">🌿</div><div class="crop-name">જીરું</div><span class="crop-ph">યોગ્ય pH : 6.0 – 7.5</span></div>
+            <div class="crop-card anim-pop" style="--d:0.24s"><div class="crop-emoji">🌱</div><div class="crop-name">એરંડા</div><span class="crop-ph">યોગ્ય pH : 6.0 – 8.0</span></div>
+            <div class="crop-card anim-pop" style="--d:0.28s"><div class="crop-emoji">🫛</div><div class="crop-name">તુવેર</div><span class="crop-ph">યોગ્ય pH : 6.0 – 7.5</span></div>
+            <div class="crop-card anim-pop" style="--d:0.32s"><div class="crop-emoji">🫛</div><div class="crop-name">મગ</div><span class="crop-ph">યોગ્ય pH : 6.5 – 7.5</span></div>
+            <div class="crop-card anim-pop" style="--d:0.36s"><div class="crop-emoji">🫘</div><div class="crop-name">અડદ</div><span class="crop-ph">યોગ્ય pH : 6.5 – 7.5</span></div>
+
+            <div class="crop-card anim-pop" style="--d:0.42s"><div class="crop-emoji">🌾</div><div class="crop-name">ઘઉં</div><span class="crop-ph">યોગ્ય pH : 6.0 – 7.5</span></div>
+            <div class="crop-card anim-pop" style="--d:0.46s"><div class="crop-emoji">🥬</div><div class="crop-name">ધાણા</div><span class="crop-ph">યોગ્ય pH : 6.0 – 7.0</span></div>
+            <div class="crop-card anim-pop" style="--d:0.50s"><div class="crop-emoji">🧅</div><div class="crop-name">ડુંગળી</div><span class="crop-ph">યોગ્ય pH : 6.0 – 7.5</span></div>
+            <div class="crop-card anim-pop" style="--d:0.54s"><div class="crop-emoji">🧄</div><div class="crop-name">લસણ</div><span class="crop-ph">યોગ્ય pH : 6.0 – 7.5</span></div>
+            <div class="crop-card anim-pop" style="--d:0.58s"><div class="crop-emoji">🥭</div><div class="crop-name">કેરી</div><span class="crop-ph">યોગ્ય pH : 5.5 – 7.5</span></div>
+            <div class="crop-card anim-pop" style="--d:0.62s"><div class="crop-emoji">🍋</div><div class="crop-name">લીંબુ</div><span class="crop-ph">યોગ્ય pH : 5.5 – 7.0</span></div>
+            <div class="crop-card anim-pop" style="--d:0.66s"><div class="crop-emoji">🍌</div><div class="crop-name">કેળા</div><span class="crop-ph">યોગ્ય pH : 6.0 – 7.5</span></div>
+          </div>
+
+          <div class="s6-bottom">
+            <div class="g-card anim-left" style="--d:0.75s">
+              <div class="pill-head pill-lime">💡 મુખ્ય સૂચના</div>
+              <ul class="bullet-list">
+                <li><span class="b-dot">✓</span><span>મોટાભાગના પાકો માટે <strong>pH 6.0 – 7.5</strong> સૌથી યોગ્ય ગણાય છે.</span></li>
+                <li><span class="b-dot">✓</span><span>દરેક વિસ્તાર અને પાક અનુસાર ચોક્કસ ભલામણ માટે માટી પરીક્ષણ કરાવવું.</span></li>
+              </ul>
+            </div>
+            <div class="g-card anim-right" style="--d:0.82s">
+              <div style="text-align:center"><span class="pill-head pill-gold">pH રેન્જની સામાન્ય સમજ</span></div>
+              <div class="range-pills">
+                <div class="rp" style="background:#f9d79b">pH &lt; 6.5<br/>એસિડિક (આમલિય)</div>
+                <div class="rp" style="background:#d9f3a3">pH 6.5 – 7.5<br/>આદર્શ / સંતુલિત</div>
+                <div class="rp" style="background:#bfe3f7">pH &gt; 7.5<br/>બેઝિક (ક્ષારિય)</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 7 (EC) ==================== -->
+        <section class="slide" data-title="જમીનની EC">
+          <header class="slide-header anim-up" style="--d:0.05s">
+            <div class="logo-badge"><img src="./assets/logo.png" alt="Khedutpreneur" /></div>
+            <div class="slide-title-wrap">
+              <h2 class="slide-title">જમીનની <span class="hl-lime">EC (ઈસી)</span></h2>
+              <div class="slide-subtitle">જમીનની ક્ષારતા જાણવાનું મહત્વપૂર્ણ પરિમાણ</div>
+            </div>
+            <div class="slide-num-pill">07 / 09</div>
+          </header>
+
+          <div class="s7-top">
+            <div class="g-card anim-left" style="--d:0.15s">
+              <div class="pill-head pill-lime">EC શું છે?</div>
+              <p style="font-size:1.05cqw; line-height:1.45;">
+                <strong>EC (Electrical Conductivity)</strong> એ જમીનમાં રહેલા દ્રાવ્યક્ષાર (લવણો)ની માત્રા દર્શાવતું પરિમાણ છે. તે બતાવે છે કે જમીનમાં કેટલા પ્રમાણમાં ક્ષાર (Salts) છે.
+              </p>
+              <div style="margin-top:0.6cqw; display:inline-block; background:#0b3b1e; border:1px solid var(--lime); border-radius:0.6cqw; padding:0.35cqw 0.8cqw; font-weight:800; color:var(--lime); font-size:1.05cqw;">EC dS/m : 0.85 (ઉત્તમ)</div>
+            </div>
+
+            <div class="g-card anim-pop" style="--d:0.25s">
+              <div class="pill-head pill-gold">જમીનની EC કેટલી હોવી જોઈએ?</div>
+              <table class="data-tbl">
+                <thead><tr><th>EC (dS/m)</th><th>જમીનની સ્થિતિ</th></tr></thead>
+                <tbody>
+                  <tr><td class="val-badge">&lt; 1.0</td><td>🟢 ઉત્તમ – મોટાભાગના પાક માટે શ્રેષ્ઠ</td></tr>
+                  <tr><td class="val-badge">1.0 – 2.0</td><td>🟢 સ્વીકાર્ય – બહેતર ઉત્પાદન શક્ય</td></tr>
+                  <tr><td class="val-badge">2.0 – 4.0</td><td>⚠️ મર્યાદિત – મીઠાશ વધતી, સંવેદનશીલ પાકમાં અસર</td></tr>
+                  <tr><td class="val-badge">&gt; 4.0</td><td>🔴 ઉચ્ચ ક્ષારતા – સુધારણા જરૂરી</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="g-card anim-right" style="--d:0.35s">
+              <div class="pill-head pill-lime">જમીનની EC સારી હોય તો શું ફાયદા?</div>
+              <ul class="bullet-list">
+                <li><span class="b-dot">✓</span><span>માટીમાં ક્ષારનું પ્રમાણ નિયંત્રિત રહે છે.</span></li>
+                <li><span class="b-dot">✓</span><span>પોષક તત્વોનું શોષણ (Uptake) સારું થાય છે.</span></li>
+                <li><span class="b-dot">✓</span><span>મૂળનો વિકાસ મજબૂત બને છે.</span></li>
+                <li><span class="b-dot">✓</span><span>પાક તણાવ (Salt Stress)થી બચી રહે છે.</span></li>
+                <li><span class="b-dot">✓</span><span>છોડનું વૃદ્ધિ, ફૂલ અને ફળધારણ સુધરે છે.</span></li>
+                <li><span class="b-dot">✓</span><span>અંતે ઉત્પાદન અને ગુણવત્તામાં વધારો થાય છે.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="s7-bottom">
+            <div class="l-card anim-up" style="--d:0.45s">
+              <div class="pill-head pill-green">⚙️ જમીનની EC સારી કરવા માટે શું કરવું?</div>
+              <div class="tips-grid">
+                <div class="tip-item"><strong>• સારી ગુણવત્તાનું પાણી વાપરો :</strong> ઓછા EC (&lt; 1.0 dS/m) વાળું સિંચાઈનું પાણી પ્રાથમિકતા આપો.</div>
+                <div class="tip-item"><strong>• સજીવ પદાર્થ વધારવો :</strong> ગોબર ખાતર, કમ્પોસ્ટ, વર્મીકમ્પોસ્ટ, ગ્રીન મેન્યોરનો ઉપયોગ કરો.</div>
+                <div class="tip-item"><strong>• જિપ્સમનો ઉપયોગ :</strong> સોડિક / ક્ષારીય જમીનમાં જિપ્સમથી ક્ષાર ઘટાડવામાં મદદ મળે છે.</div>
+                <div class="tip-item"><strong>• લીચિંગ (ધોવાન) કરો :</strong> વધારે ક્ષાર હોય ત્યારે પૂરતા પ્રમાણમાં પાણી આપી ક્ષારને નીચે ધોવો.</div>
+                <div class="tip-item"><strong>• પાક પરિભ્રમણ (Crop Rotation) :</strong> ક્ષાર સંવેદનશીલ અને સહનશીલ પાકોનો ફેરબદલ કરો.</div>
+                <div class="tip-item"><strong>• માટી આવરણ (Mulching) :</strong> જમીનમાં ભેજ જળવાઈ રહે અને ક્ષારનો પ્રભાવ ઓછો થાય.</div>
+              </div>
+            </div>
+            <div class="takeaway-box anim-pop" style="--d:0.55s">
+              📈<br/>યોગ્ય EC ધરાવતી જમીન પાકની વૃદ્ધિ, પોષણ શોષણ અને ઉત્પાદન વધારવામાં મદદ કરે છે.
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 8 (TDS) ==================== -->
+        <section class="slide" data-title="જમીનનો TDS">
+          <header class="slide-header anim-up" style="--d:0.05s">
+            <div class="logo-badge"><img src="./assets/logo.png" alt="Khedutpreneur" /></div>
+            <div class="slide-title-wrap">
+              <h2 class="slide-title">જમીનનો <span class="hl-lime">TDS (ટીડીએસ)</span></h2>
+              <div class="slide-subtitle">જમીનમાં રહેલા કુલ દ્રાવ્ય ક્ષારોનું પ્રમાણ</div>
+            </div>
+            <div class="slide-num-pill">08 / 09</div>
+          </header>
+
+          <div class="s7-top">
+            <div class="g-card anim-left" style="--d:0.15s">
+              <div class="pill-head pill-lime">જમીનનો TDS શું છે?</div>
+              <p style="font-size:1.02cqw; line-height:1.42;">
+                જમીનનો <strong>TDS (Total Dissolved Solids)</strong> એ જમીનમાં રહેલા દ્રાવ્ય ક્ષારો (જેમ કે સોડિયમ, કેલ્શિયમ, મેગ્નેશિયમ, ક્લોરાઇડ, સલ્ફેટ વગેરે)નું કુલ પ્રમાણ છે. તે જમીનની ક્ષારતા (Salinity) દર્શાવે છે.
+              </p>
+              <div style="margin-top:0.55cqw; display:inline-block; background:#0b3b1e; border:1px solid var(--lime); border-radius:0.6cqw; padding:0.32cqw 0.8cqw; font-weight:800; color:var(--lime); font-size:1.02cqw;">Soil TDS : 980 ppm</div>
+            </div>
+
+            <div class="g-card anim-pop" style="--d:0.25s">
+              <div class="pill-head pill-gold">જમીનમાં TDS કેટલો હોવો જોઈએ?</div>
+              <table class="data-tbl">
+                <thead><tr><th>TDS (ppm)</th><th>જમીનની સ્થિતિ</th></tr></thead>
+                <tbody>
+                  <tr><td class="val-badge">&lt; 500</td><td>🟢 ઉત્તમ – ખૂબ જ સારી, તમામ પાક માટે યોગ્ય</td></tr>
+                  <tr><td class="val-badge">500 – 1,000</td><td>🟢 સારી – સામાન્ય ખેતી માટે યોગ્ય</td></tr>
+                  <tr><td class="val-badge">1,000 – 2,000</td><td>⚠️ મર્યાદિત – ક્ષારનો પ્રભાવ શરૂ, સાવચેતી જરૂરી</td></tr>
+                  <tr><td class="val-badge">2,000 – 4,000</td><td>🟠 ઊંચી – સંવેદનશીલ પાકમાં ઘટાડો આવી શકે</td></tr>
+                  <tr><td class="val-badge">&gt; 4,000</td><td>🔴 ખૂબ ઊંચી – જમીન ક્ષારિય, સુધારણા જરૂરી</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="g-card anim-right" style="--d:0.35s">
+              <div class="pill-head pill-gold">જમીનમાં TDS વધારે હોય તો શું અસર થાય?</div>
+              <ul class="bullet-list">
+                <li><span class="b-dot bad">✕</span><span>જમીનમાં ક્ષારોનો સંચય વધે છે (માટી ક્ષારિય બને છે).</span></li>
+                <li><span class="b-dot bad">✕</span><span>મૂળનો વિકાસ અવરોધિત થાય છે.</span></li>
+                <li><span class="b-dot bad">✕</span><span>પોષક તત્વોનું શોષણ ઘટે છે.</span></li>
+                <li><span class="b-dot bad">✕</span><span>છોડમાં પાણીનો તણાવ (Osmotic Stress) વધે છે.</span></li>
+                <li><span class="b-dot bad">✕</span><span>પર્ણ પીળાશ, સૂકાઈ જવું અને વૃદ્ધિમાં ઘટાડો થાય છે.</span></li>
+                <li><span class="b-dot bad">✕</span><span>અંતે ઉત્પાદન અને ગુણવત્તા બંને ઘટે છે.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="s7-bottom">
+            <div class="l-card anim-up" style="--d:0.45s">
+              <div class="pill-head pill-green">⚙️ જમીનનો TDS ઘટાડવા / નિયંત્રિત કરવા માટેના ઉપાયો</div>
+              <div class="tips-grid">
+                <div class="tip-item"><strong>• જિપ્સમ (Gypsum) નો ઉપયોગ :</strong> (ખાસ કરીને સોડિક / ક્ષારીય જમીનમાં).</div>
+                <div class="tip-item"><strong>• પાક પરિભ્રમણ અપનાવો :</strong> (ક્ષાર સહનશીલ પાકોનો સમાવેશ કરો, જેમ કે કપાસ, એરંડા, જુવાર).</div>
+                <div class="tip-item"><strong>• સજીવ પદાર્થ વધારો :</strong> (ગોબર ખાતર, કમ્પોસ્ટ, વર્મીકોમ્પોસ્ટ, ગ્રીન મેન્યોર).</div>
+                <div class="tip-item"><strong>• સારી ડ્રેનેજ (નિતારણ) વ્યવસ્થા :</strong> જેથી વધારાના ક્ષારો બહાર નીકળે.</div>
+                <div class="tip-item"><strong>• લીચિંગ (ધોવાન) કરો :</strong> પૂરતા પ્રમાણમાં સિંચાઈ આપી ક્ષારોને જમીનની નીચેની સ્તરે ધોવો.</div>
+                <div class="tip-item"><strong>• મલ્ચિંગ (Mulching) નો ઉપયોગ :</strong> જમીનમાં ભેજ જળવાઈ રહે અને ક્ષારોનું સંચય ઓછું થાય.</div>
+              </div>
+            </div>
+            <div class="takeaway-box anim-pop" style="--d:0.55s">
+              📈<br/>યોગ્ય TDS ધરાવતી જમીન પાકને તણાવ વિના વિકાસમાં મદદ કરે છે, પોષક તત્વોની ઉપલબ્ધતા વધારે છે અને પાકનું ઉત્પાદન સુધારે છે.
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 9 (Organic Carbon) ==================== -->
+        <section class="slide" data-title="Organic Carbon">
+          <header class="slide-header anim-up" style="--d:0.05s">
+            <div class="logo-badge"><img src="./assets/logo.png" alt="Khedutpreneur" /></div>
+            <div class="slide-title-wrap">
+              <h2 class="slide-title">જમીનનો <span class="hl-lime">Organic Carbon (ઓર્ગેનિક કાર્બન)</span></h2>
+              <div class="slide-subtitle">જમીનની જીવંતતા અને ઉર્વરતાનું મૂળ આધાર</div>
+            </div>
+            <div class="slide-num-pill">09 / 09</div>
+          </header>
+
+          <div class="s9-top">
+            <div class="g-card anim-left" style="--d:0.15s">
+              <div class="pill-head pill-lime">ઓર્ગેનિક કાર્બન શું છે?</div>
+              <p style="font-size:1.02cqw; line-height:1.42;">
+                જમીનમાં રહેલા સજીવ પદાર્થો (વનસ્પતિ અવશેષ, પશુ ખાતર, સૂક્ષ્મજીવો વગેરે)ના વિઘટનથી બનતું શાશ્વત કાર્બનનું પ્રમાણ એટલે <strong>Organic Carbon (OC)</strong>. તે જમીનની ઉર્વરતા, રચના અને જીવનશક્તિ દર્શાવતું મુખ્ય પરિમાણ છે.
+              </p>
+            </div>
+
+            <div class="g-card anim-pop" style="--d:0.25s">
+              <div class="pill-head pill-gold">📈 ઓર્ગેનિક કાર્બનના લાભ (ફાયદા)</div>
+              <ul class="bullet-list">
+                <li style="font-size:0.95cqw"><span class="b-dot">✓</span><span>જમીનની દાણદાર રચના (Soil Structure) સુધારે છે.</span></li>
+                <li style="font-size:0.95cqw"><span class="b-dot">✓</span><span>પાણી ધારણ કરવાની ક્ષમતા (Water Holding Capacity) વધે છે.</span></li>
+                <li style="font-size:0.95cqw"><span class="b-dot">✓</span><span>જમીનમાં રહેલા સૂક્ષ્મજીવોની સંખ્યા અને સક્રિયતા વધે છે.</span></li>
+                <li style="font-size:0.95cqw"><span class="b-dot">✓</span><span>પોષક તત્વો ઉપલબ્ધ અને સ્થિર રહે છે.</span></li>
+                <li style="font-size:0.95cqw"><span class="b-dot">✓</span><span>મૂળનો વિકાસ મજબૂત બને છે.</span></li>
+                <li style="font-size:0.95cqw"><span class="b-dot">✓</span><span>રાસાયણિક ખાતરની જરૂરિયાત ધીમે ધીમે ઘટે છે.</span></li>
+                <li style="font-size:0.95cqw"><span class="b-dot">✓</span><span>પાકની વૃદ્ધિ, વાવેતર ક્ષમતા અને ઉત્પાદન વધારો થાય છે.</span></li>
+              </ul>
+            </div>
+
+            <div class="g-card anim-right" style="--d:0.35s">
+              <div class="pill-head pill-lime">🎯 જમીનમાં OC કેટલો હોવો જોઈએ?</div>
+              <table class="data-tbl">
+                <thead><tr><th>OC (%)</th><th>જમીનની સ્થિતિ</th></tr></thead>
+                <tbody>
+                  <tr><td class="val-badge">&lt; 0.50 %</td><td>🔴 ખૂબ ઓછું (ગરીબ જમીન)</td></tr>
+                  <tr><td class="val-badge">0.50 – 0.75 %</td><td>⚠️ ઓછું (સુધારવાની જરૂર)</td></tr>
+                  <tr><td class="val-badge">0.75 – 1.00 %</td><td>🟢 મધ્યમ (સ્વીકાર્ય)</td></tr>
+                  <tr><td class="val-badge">1.00 – 1.50 %</td><td>🟢 સારી (ઉર્વર જમીન)</td></tr>
+                  <tr><td class="val-badge">&gt; 1.50 %</td><td>🌟 ખૂબ સારી (સજીવ સમૃદ્ધ)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="s9-bottom">
+            <div class="l-card anim-left" style="--d:0.45s">
+              <div class="pill-head pill-green" style="font-size:1.04cqw">♻️ ઓર્ગેનિક કાર્બન કેવી રીતે વધે?</div>
+              <div class="oc-cycle">
+                <div class="oc-step">🍂<br/>સજીવ અવશેષ<br/><small>(પાંદડા, ડાંઠ, પડતર)</small></div>
+                <strong>➜</strong>
+                <div class="oc-step">🦠<br/>સૂક્ષ્મજીવો દ્વારા વિઘટન<br/><small>(Decomposition)</small></div>
+                <strong>➜</strong>
+                <div class="oc-step" style="background:#d9f3a3">🌱<br/>હ્યુમસમાં રૂપાંતર<br/><small>(OC વધે છે)</small></div>
+              </div>
+            </div>
+
+            <div class="l-card anim-right" style="--d:0.55s">
+              <div class="pill-head pill-lime" style="font-size:1.04cqw">🌿 ઓર્ગેનિક કાર્બન વધારવા માટે દેશી / પ્રાકૃતિક ઉપચાર</div>
+              <div class="oc-7">
+                <div class="oc-card"><strong>ગોબર ખાતર (FYM)</strong><span>સજીવ પદાર્થનો મુખ્ય સ્ત્રોત</span></div>
+                <div class="oc-card"><strong>વર્મીકમ્પોસ્ટ</strong><span>OC વધારવા માટે ખૂબ અસરકારક</span></div>
+                <div class="oc-card"><strong>ગ્રીન મેન્યોર</strong><span>ધૈંચા, સનહેમ્પ કાપીને મિશ્રણ કરો</span></div>
+                <div class="oc-card"><strong>પાકના અવશેષ</strong><span>ડાંઠ, પાંદડા જમીનમાં મિશ્રણ કરો</span></div>
+                <div class="oc-card"><strong>જીવામૃત / બીજામૃત</strong><span>સૂક્ષ્મજીવો વધારી વિઘટન ઝડપી કરે</span></div>
+                <div class="oc-card"><strong>કમ્પોસ્ટ ખાતર</strong><span>જૈવિક કચરા અને ખેતર અવશેષોથી</span></div>
+                <div class="oc-card"><strong>બાયોચાર</strong><span>લાંબા સમય સુધી કાર્બન જાળવે</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="s9-footer anim-up" style="--d:0.7s">
+            📈 જમીનમાં ઓર્ગેનિક કાર્બન વધારવાથી જમીન વધુ જીવંત, ઉર્વર અને ટકાઉ બને છે, જેથી પાકનું સ્વાસ્થ્ય, ગુણવત્તા અને ઉત્પાદન સતત રીતે વધે છે.
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Presenter Dock -->
+      <nav class="nav-dock" aria-label="Slide Navigation">
+        <button class="nav-btn" id="prevBtn" title="Previous Slide (←)">‹ Prev</button>
+        <div class="dots" id="dots"></div>
+        <span class="slide-counter" id="counter">1 / 9</span>
+        <button class="nav-btn" id="nextBtn" title="Next Slide (→)">Next ›</button>
+        <button class="nav-btn" id="replayBtn" title="Replay Slide Animation (R)">↻</button>
+        <button class="nav-btn" id="fsBtn" title="Fullscreen (F)">⛶</button>
+      </nav>
+    </div>
+  </div>
+
+  <script>
+    // Floating golden harvest motes
+    const pWrap = document.getElementById('particles');
+    for (let i = 0; i < 18; i++) {
+      const m = document.createElement('div');
+      m.className = 'mote';
+      const s = (Math.random() * 0.4 + 0.18).toFixed(2) + 'cqw';
+      m.style.width = s; m.style.height = s;
+      m.style.left = (Math.random() * 94 + 3) + '%';
+      m.style.top = (Math.random() * 75 + 15) + '%';
+      m.style.animationDuration = (Math.random() * 6 + 6).toFixed(1) + 's';
+      m.style.animationDelay = (Math.random() * 5).toFixed(1) + 's';
+      pWrap.appendChild(m);
+    }
+
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const dotsWrap = document.getElementById('dots');
+    const counter = document.getElementById('counter');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    let idx = 0;
+
+    // Build dot indicators
+    slides.forEach((_, i) => {
+      const d = document.createElement('div');
+      d.className = 'dot' + (i === 0 ? ' active' : '');
+      d.title = `Slide ${i + 1}`;
+      d.addEventListener('click', () => goTo(i));
+      dotsWrap.appendChild(d);
+    });
+    const dots = Array.from(dotsWrap.children);
+
+    function goTo(newIdx) {
+      if (newIdx < 0 || newIdx >= slides.length) return;
+      slides[idx].classList.remove('active');
+      dots[idx].classList.remove('active');
+      idx = newIdx;
+      // Force reflow so animations replay cleanly
+      void slides[idx].offsetWidth;
+      slides[idx].classList.add('active');
+      dots[idx].classList.add('active');
+      counter.textContent = `${idx + 1} / ${slides.length}`;
+      prevBtn.disabled = idx === 0;
+      nextBtn.disabled = idx === slides.length - 1;
+    }
+
+    prevBtn.addEventListener('click', () => goTo(idx - 1));
+    nextBtn.addEventListener('click', () => goTo(idx + 1));
+
+    document.getElementById('replayBtn').addEventListener('click', () => {
+      const cur = slides[idx];
+      cur.classList.remove('active');
+      void cur.offsetWidth;
+      cur.classList.add('active');
+    });
+
+    document.getElementById('fsBtn').addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    });
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault(); goTo(idx + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault(); goTo(idx - 1);
+      } else if (e.key.toLowerCase() === 'r') {
+        document.getElementById('replayBtn').click();
+      } else if (e.key.toLowerCase() === 'f') {
+        document.getElementById('fsBtn').click();
+      }
+    });
+
+    // Touch swipe for mobile
+    let touchX = 0;
+    document.addEventListener('touchstart', (e) => { touchX = e.changedTouches[0].screenX; }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchX;
+      if (dx < -45) goTo(idx + 1);
+      else if (dx > 45) goTo(idx - 1);
+    }, { passive: true });
+
+    prevBtn.disabled = true;
+  </script>
+</body>
+</html>
