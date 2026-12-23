@@ -840,25 +840,51 @@
 
     /* Slide 16 Thank You */
     .ty-wrap {
-      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 1.3cqw;
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 1.05cqw;
     }
     .ty-badge {
-      font-size: 1.3cqw; font-weight: 700; color: var(--lime);
+      font-size: 1.25cqw; font-weight: 700; color: var(--lime);
       background: rgba(151, 232, 73, 0.14); border: 0.1cqw solid var(--lime);
-      padding: 0.35cqw 1.4cqw; border-radius: 999px;
+      padding: 0.32cqw 1.35cqw; border-radius: 999px;
     }
     .ty-title {
-      font-size: 6.8cqw; font-weight: 800; line-height: 1.05;
+      font-size: 6cqw; font-weight: 800; line-height: 1.02;
       background: linear-gradient(120deg, #ffffff, #f8de7e, #97e849);
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
     .ty-msg {
-      max-width: 58cqw; font-size: 1.95cqw; font-weight: 700; line-height: 1.45; color: #ffffff;
+      max-width: 58cqw; font-size: 1.75cqw; font-weight: 700; line-height: 1.4; color: #ffffff;
+    }
+    .ty-qr-row {
+      display: flex; align-items: center; justify-content: center; gap: 1.8cqw;
+      margin-top: 0.2cqw;
+    }
+    .qr-card {
+      background: #ffffff;
+      color: #102a19;
+      border-radius: 1cqw;
+      padding: 0.65cqw 0.85cqw 0.55cqw;
+      text-align: center;
+      border: 0.14cqw solid var(--lime);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+    }
+    .qr-card img {
+      width: 7.4cqw;
+      height: 7.4cqw;
+      display: block;
+      margin: 0 auto 0.35cqw;
+      image-rendering: pixelated;
+    }
+    .qr-lbl {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95cqw;
+      font-weight: 800;
+      color: #0e3d20;
     }
     .ty-contact {
       display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2cqw;
-      background: rgba(12, 54, 29, 0.88); border: 0.12cqw solid rgba(151, 232, 73, 0.45);
-      border-radius: 1.1cqw; padding: 0.9cqw 2cqw; font-size: 1.1cqw; font-weight: 600; color: var(--gold);
+      background: rgba(12, 54, 29, 0.9); border: 0.12cqw solid rgba(151, 232, 73, 0.5);
+      border-radius: 1.1cqw; padding: 0.75cqw 1.8cqw; font-size: 1.15cqw; font-weight: 700; color: var(--gold);
     }
 
     /* ================= MOBILE PORTRAIT RESPONSIVE ================= */
@@ -938,6 +964,10 @@
       .form-row { font-size: 13px; }
       .ty-title { font-size: 48px; }
       .ty-msg { font-size: 18px; }
+      .ty-qr-row { gap: 14px; }
+      .qr-card { padding: 8px; border-radius: 12px; }
+      .qr-card img { width: 110px; height: 110px; }
+      .qr-lbl { font-size: 13px; }
       .ty-contact { font-size: 13px; padding: 10px; }
       .crops-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
       .crop-emoji { font-size: 24px; }
@@ -1892,14 +1922,24 @@
 
           <div class="ty-wrap">
             <span class="ty-badge anim-pop" style="--d:0.15s">🙏 Khedutpreneur™ — ખેડૂત સભા</span>
-            <h1 class="ty-title anim-up" style="--d:0.28s">આભાર!</h1>
-            <p class="ty-msg anim-up" style="--d:0.42s">
+            <h1 class="ty-title anim-up" style="--d:0.25s">આભાર!</h1>
+            <p class="ty-msg anim-up" style="--d:0.35s">
               તમે સૌ ખેડૂત સભામાં ઉપસ્થિત રહ્યા અને અમને શાંતિથી સાંભળ્યા<br/>તે બદલ હૃદયપૂર્વક આભાર!
             </p>
-            <div class="ty-contact anim-pop" style="--d:0.58s">
-              <span>🌐 www.khedutpreneur.com</span>
+            <div class="ty-qr-row anim-pop" style="--d:0.48s">
+              <div class="qr-card">
+                <img src="./assets/qr-youtube.jpg" alt="Khedutpreneur YouTube QR Code" />
+                <div class="qr-lbl">▶ YouTube</div>
+              </div>
+              <div class="qr-card">
+                <img src="./assets/qr-facebook.jpg" alt="Khedutpreneur Facebook QR Code" />
+                <div class="qr-lbl">📘 Facebook</div>
+              </div>
+            </div>
+            <div class="ty-contact anim-pop" style="--d:0.6s">
+              <span>📞 Contact : Khedutpreneur &nbsp;|&nbsp; +91 79903 75852</span>
               <span>&bull;</span>
-              <span>📞 +91 7990375852 / +91 9898983824</span>
+              <span>🌐 www.khedutpreneur.com</span>
               <span>&bull;</span>
               <span>📍 Surka, Botad, Gujarat</span>
             </div>
