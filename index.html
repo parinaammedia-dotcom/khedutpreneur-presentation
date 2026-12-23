@@ -284,7 +284,34 @@
     .b-dot.bad { background: #df4b3c; color: #ffffff; }
 
     /* ================= SLIDE 1 ================= */
-    .s1-hero { text-align: center; margin-top: 0.2cqw; }
+    .s1-hero-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2.2cqw;
+      margin-top: 0.1cqw;
+    }
+    .hero-photo-pill {
+      width: 6.2cqw;
+      height: 6.2cqw;
+      border-radius: 1.2cqw;
+      overflow: hidden;
+      border: 0.14cqw solid var(--lime);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      flex-shrink: 0;
+      transform: rotate(-3deg);
+    }
+    .hero-photo-pill.right {
+      border-color: var(--gold);
+      transform: rotate(3deg);
+    }
+    .hero-photo-pill img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .s1-hero { text-align: center; }
     .s1-title {
       font-size: 5.5cqw;
       font-weight: 800;
@@ -697,12 +724,20 @@
             <div class="slide-num-pill">01 / 09</div>
           </header>
 
-          <div class="s1-hero anim-up" style="--d:0.18s">
-            <h1 class="s1-title">
-              <span>ખેડૂત</span>
-              <span class="gold">સભા</span>
-            </h1>
-            <div class="s1-line"></div>
+          <div class="s1-hero-row">
+            <div class="hero-photo-pill anim-left" style="--d:0.15s">
+              <img src="./assets/photos/farm-01.jpg" alt="Khedutpreneur Farm" />
+            </div>
+            <div class="s1-hero anim-up" style="--d:0.18s">
+              <h1 class="s1-title">
+                <span>ખેડૂત</span>
+                <span class="gold">સભા</span>
+              </h1>
+              <div class="s1-line"></div>
+            </div>
+            <div class="hero-photo-pill right anim-right" style="--d:0.15s">
+              <img src="./assets/photos/farm-02.jpg" alt="Khedutpreneur Farmers" />
+            </div>
           </div>
 
           <div class="s1-cards">
@@ -769,8 +804,8 @@
 
           <div class="s2-flow">
             <div class="s2-card anim-pop" style="--d:0.2s">
-              <div class="s2-icon-box">
-                <svg viewBox="0 0 64 64" fill="none"><circle cx="28" cy="28" r="18" stroke="#97e849" stroke-width="3.5" fill="rgba(199,144,66,0.22)"/><line x1="41" y1="41" x2="56" y2="56" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/><path d="M28 28 L28 16 M28 22 C21 16, 19 23, 28 24 M28 22 C35 16, 37 23, 28 24" stroke="#f8de7e" stroke-width="2.5" stroke-linecap="round"/></svg>
+              <div class="s2-icon-box" style="overflow:hidden; padding:0;">
+                <img src="./assets/photos/farm-03.jpg" alt="Farm Soil Inspection" style="width:100%; height:100%; object-fit:cover;" />
               </div>
               <div class="s2-step-tag">Step 01</div>
               <h3>જમીનનું નિરીક્ષણ</h3>
@@ -795,8 +830,8 @@
             <div class="flow-arrow anim-up" style="--d:0.6s">➜</div>
 
             <div class="s2-card anim-pop" style="--d:0.7s">
-              <div class="s2-icon-box">
-                <svg viewBox="0 0 64 64" fill="none"><path d="M18 22 L46 22 L50 52 L14 52 Z" stroke="#ffffff" stroke-width="3" fill="rgba(151,232,73,0.16)"/><circle cx="46" cy="20" r="10" fill="#97e849"/><path d="M41 20 L45 24 L52 16" stroke="#072815" stroke-width="3" stroke-linecap="round"/></svg>
+              <div class="s2-icon-box" style="overflow:hidden; padding:0;">
+                <img src="./assets/photos/farm-04.jpg" alt="Khedutpreneur Crops" style="width:100%; height:100%; object-fit:cover;" />
               </div>
               <div class="s2-step-tag">Step 03</div>
               <h3>ચોક્કસ ખાતર ભલામણ</h3>
