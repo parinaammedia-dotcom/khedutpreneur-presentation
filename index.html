@@ -283,56 +283,131 @@
     .b-dot.warn { background: #e8a328; color: #1a1002; }
     .b-dot.bad { background: #df4b3c; color: #ffffff; }
 
-    /* ================= SLIDE 1 (Redesigned Bold Hero) ================= */
+    /* ================= SLIDE 1 (2-Column Executive Split Hero) ================= */
+    .s1-split {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 2.2cqw;
+      align-items: center;
+      flex: 1;
+      min-height: 0;
+      margin: 0.4cqw 0;
+    }
+    .s1-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.15cqw;
+    }
     .s1-kicker {
-      display: inline-block;
-      font-size: 1.05cqw;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5cqw;
+      font-size: 1.15cqw;
       font-weight: 700;
       color: var(--lime);
       background: rgba(151, 232, 73, 0.14);
-      border: 0.09cqw solid rgba(151, 232, 73, 0.4);
-      padding: 0.25cqw 1.1cqw;
+      border: 0.09cqw solid rgba(151, 232, 73, 0.45);
+      padding: 0.32cqw 1.2cqw;
       border-radius: 999px;
-      letter-spacing: 0.04em;
-      margin-bottom: 0.25cqw;
+      letter-spacing: 0.03em;
     }
-    .s1-hero-row {
+    .s1-title {
+      font-size: 8.2cqw;
+      font-weight: 800;
+      line-height: 0.98;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 2.6cqw;
-      margin-top: 0;
+      flex-wrap: wrap;
+      gap: 1.4cqw;
+      text-shadow: 0 10px 34px rgba(0, 0, 0, 0.5);
     }
-    .hero-photo-pill {
-      width: 9.2cqw;
-      height: 7.4cqw;
-      border-radius: 1.35cqw;
+    .s1-title .gold {
+      background: linear-gradient(120deg, #fff5c0, #f8de7e, #e5b742);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .s1-line {
+      width: 24cqw; height: 0.3cqw;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--lime), var(--gold), transparent);
+    }
+    .s1-values {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.75cqw;
+    }
+    .val-pill {
+      font-size: 1.38cqw; font-weight: 700;
+      padding: 0.35cqw 1.1cqw; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 0.09cqw solid rgba(255, 255, 255, 0.18);
+    }
+    .val-pill.gold { color: var(--gold); border-color: rgba(248, 222, 126, 0.5); background: rgba(248, 222, 126, 0.12); }
+    .mission-box {
+      display: flex; flex-direction: column; gap: 0.35cqw;
+      width: 100%;
+      padding: 1cqw 1.4cqw; border-radius: 1.1cqw;
+      background: linear-gradient(135deg, rgba(12, 54, 29, 0.9), rgba(7, 34, 18, 0.92));
+      border: 0.12cqw solid rgba(151, 232, 73, 0.5);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    .mission-title { font-size: 1.55cqw; font-weight: 800; color: var(--gold); }
+    .mission-txt { font-size: 1.24cqw; font-weight: 500; line-height: 1.42; color: #ffffff; }
+
+    .s1-right {
+      display: flex;
+      flex-direction: column;
+      gap: 0.95cqw;
+      height: 100%;
+      justify-content: center;
+    }
+    .s1-hero-photo {
+      position: relative;
+      width: 100%;
+      height: 20.5cqw;
+      border-radius: 1.4cqw;
       overflow: hidden;
       border: 0.16cqw solid var(--lime);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
-      flex-shrink: 0;
-      transform: rotate(-2.5deg);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.52);
     }
-    .hero-photo-pill.right {
-      border-color: var(--gold);
-      transform: rotate(2.5deg);
-    }
-    .hero-photo-pill img {
-      width: 100%;
-      height: 100%;
+    .s1-hero-photo img {
+      width: 100%; height: 100%;
       object-fit: cover;
+      object-position: center 20%;
       display: block;
     }
-    .s1-hero { text-align: center; }
-    .s1-title {
-      font-size: 7.2cqw;
-      font-weight: 800;
-      line-height: 1.02;
-      display: flex;
-      justify-content: center;
-      gap: 1.6cqw;
-      text-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    .s1-photo-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 1.8cqw 1.1cqw 0.75cqw;
+      background: linear-gradient(to top, rgba(4, 23, 12, 0.92), transparent);
+      font-size: 1.05cqw;
+      font-weight: 700;
+      color: var(--gold);
     }
+    .s1-cards {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.6cqw;
+    }
+    .s1-card {
+      background: linear-gradient(165deg, rgba(16, 68, 37, 0.85), rgba(7, 34, 18, 0.95));
+      border: 0.1cqw solid rgba(151, 232, 73, 0.35);
+      border-radius: 0.9cqw;
+      padding: 0.65cqw 0.35cqw;
+      text-align: center;
+      transition: transform 0.3s ease, border-color 0.3s;
+    }
+    .s1-card:hover { transform: translateY(-0.35cqw); border-color: var(--gold); }
+    .s1-icon {
+      width: 2.7cqw; height: 2.7cqw; margin: 0 auto 0.35cqw;
+      border-radius: 0.7cqw;
+      background: rgba(151, 232, 73, 0.14);
+      border: 0.08cqw solid rgba(151, 232, 73, 0.4);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .s1-icon svg { width: 1.65cqw; height: 1.65cqw; }
+    .s1-card-title { font-size: 1.15cqw; font-weight: 800; color: #fff; }
+    .s1-card-sub { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.6cqw; font-weight: 700; color: var(--lime); letter-spacing: 0.04em; text-transform: uppercase; margin-top: 0.1cqw; }
 
     /* Inline Photo Thumbnails for Farmer Appeal */
     .card-photo-banner {
@@ -378,64 +453,6 @@
       color: var(--gold);
       line-height: 1.25;
     }
-    .s1-title .gold {
-      background: linear-gradient(120deg, #fff5c0, #f8de7e, #e5b742);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    .s1-line {
-      width: 18cqw; height: 0.26cqw; margin: 0.2cqw auto 0;
-      border-radius: 99px;
-      background: linear-gradient(90deg, transparent, var(--lime), var(--gold), transparent);
-    }
-    .s1-cards {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 1.3cqw;
-      align-items: end;
-      padding: 0 1cqw;
-    }
-    .s1-card {
-      background: linear-gradient(165deg, rgba(16, 68, 37, 0.78), rgba(7, 34, 18, 0.88));
-      border: 0.11cqw solid rgba(151, 232, 73, 0.3);
-      border-radius: 1.2cqw;
-      padding: 1.2cqw 0.8cqw;
-      text-align: center;
-      transition: transform 0.3s ease, border-color 0.3s;
-    }
-    .s1-card:hover { transform: translateY(-0.5cqw); border-color: var(--gold); }
-    .s1-card.elev-1 { margin-bottom: 1.1cqw; }
-    .s1-card.elev-2 { margin-bottom: 2cqw; }
-    .s1-icon {
-      width: 4.1cqw; height: 4.1cqw; margin: 0 auto 0.65cqw;
-      border-radius: 1cqw;
-      background: rgba(151, 232, 73, 0.12);
-      border: 0.1cqw solid rgba(151, 232, 73, 0.35);
-      display: flex; align-items: center; justify-content: center;
-    }
-    .s1-icon svg { width: 2.35cqw; height: 2.35cqw; }
-    .s1-card-title { font-size: 1.65cqw; font-weight: 700; color: #fff; }
-    .s1-card-sub { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.76cqw; font-weight: 700; color: var(--lime); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.15cqw; }
-    .s1-values {
-      display: flex; justify-content: center; align-items: center; gap: 1.2cqw;
-    }
-    .val-pill {
-      font-size: 1.48cqw; font-weight: 700;
-      padding: 0.35cqw 1.2cqw; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 0.09cqw solid rgba(255, 255, 255, 0.14);
-    }
-    .val-pill.gold { color: var(--gold); border-color: rgba(248, 222, 126, 0.45); background: rgba(248, 222, 126, 0.1); }
-    .mission-box {
-      display: flex; align-items: center; justify-content: center; gap: 1.8cqw;
-      max-width: 66cqw; margin: 0 auto;
-      padding: 0.9cqw 2.2cqw; border-radius: 1.15cqw;
-      background: rgba(12, 54, 29, 0.85);
-      border: 0.12cqw solid rgba(151, 232, 73, 0.48);
-    }
-    .mission-title { font-size: 1.72cqw; font-weight: 800; color: var(--gold); white-space: nowrap; padding-right: 1.6cqw; border-right: 0.12cqw solid rgba(255,255,255,0.25); }
-    .mission-txt { font-size: 1.28cqw; font-weight: 500; line-height: 1.4; }
 
     /* ================= SLIDE 2 ================= */
     .s2-flow {
@@ -789,21 +806,22 @@
       .slide-subtitle { font-size: 13px !important; }
       .slide-num-pill { font-size: 11px; padding: 4px 10px; }
 
+      .s1-split { grid-template-columns: 1fr; gap: 14px; }
+      .s1-left { align-items: center; text-align: center; gap: 10px; }
       .s1-kicker { font-size: 12px; padding: 4px 12px; }
-      .s1-hero-row { gap: 10px; }
-      .hero-photo-pill { width: 64px; height: 54px; border-radius: 10px; }
-      .s1-title { font-size: 40px !important; gap: 10px; }
-      .s1-line { width: 140px; height: 3px; }
-      .s1-cards, .s3-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 0; }
-      .s1-card.elev-1, .s1-card.elev-2 { margin-bottom: 0; }
-      .s1-card-title { font-size: 18px; }
-      .s1-card-sub { font-size: 10px; }
-      .s1-icon { width: 42px; height: 42px; }
-      .s1-icon svg { width: 24px; height: 24px; }
-      .s1-values { flex-wrap: wrap; gap: 8px; }
-      .val-pill { font-size: 14px; padding: 5px 12px; }
-      .mission-box { flex-direction: column; gap: 6px; padding: 12px; text-align: center; }
-      .mission-title { font-size: 16px; border-right: none; padding-right: 0; }
+      .s1-title { font-size: 46px !important; justify-content: center; gap: 10px; }
+      .s1-line { width: 160px; height: 3px; margin: 0 auto; }
+      .s1-hero-photo { height: 190px; border-radius: 14px; }
+      .s1-photo-caption { font-size: 13px; padding: 20px 12px 8px; }
+      .s1-cards { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .s1-card-title { font-size: 15px; }
+      .s1-card-sub { font-size: 9px; }
+      .s1-icon { width: 34px; height: 34px; }
+      .s1-icon svg { width: 20px; height: 20px; }
+      .s1-values { justify-content: center; flex-wrap: wrap; gap: 8px; }
+      .val-pill { font-size: 13px; padding: 5px 12px; }
+      .mission-box { gap: 4px; padding: 12px; text-align: center; }
+      .mission-title { font-size: 16px; }
       .mission-txt { font-size: 13px; }
 
       .s2-flow { grid-template-columns: 1fr; gap: 10px; padding: 0; }
@@ -876,71 +894,72 @@
             <div class="slide-num-pill">01 / 09</div>
           </header>
 
-          <div class="s1-hero-row">
-            <div class="hero-photo-pill anim-left" style="--d:0.15s">
-              <img src="./assets/photos/indian-farmer-01.jpg" alt="Indian Farmer in Field" />
-            </div>
-            <div class="s1-hero anim-up" style="--d:0.18s">
-              <span class="s1-kicker">🌱 ગુજરાત ખેડૂત સંમેલન</span>
-              <h1 class="s1-title">
+          <div class="s1-split">
+            <div class="s1-left">
+              <span class="s1-kicker anim-left" style="--d:0.12s">🌱 ગુજરાત ખેડૂત સંમેલન</span>
+              <h1 class="s1-title anim-up" style="--d:0.22s">
                 <span>ખેડૂત</span>
                 <span class="gold">સભા</span>
               </h1>
-              <div class="s1-line"></div>
-            </div>
-            <div class="hero-photo-pill right anim-right" style="--d:0.15s">
-              <img src="./assets/photos/indian-farmer-04.jpg" alt="Indian Farmers in Crop Field" />
-            </div>
-          </div>
+              <div class="s1-line anim-left" style="--d:0.32s"></div>
 
-          <div class="s1-cards">
-            <div class="s1-card anim-pop" style="--d:0.3s">
-              <div class="s1-icon">
-                <svg viewBox="0 0 48 48" fill="none"><path d="M8 34 Q24 18 40 34 Z" fill="#c79042" stroke="#f8de7e" stroke-width="2"/><path d="M19 25 L19 14 M28 24 L31 12" stroke="#97e849" stroke-width="2.5" stroke-linecap="round"/></svg>
+              <div class="s1-values anim-up" style="--d:0.42s">
+                <span class="val-pill">જ્ઞાન</span>
+                <span class="val-pill">વિજ્ઞાન</span>
+                <span class="val-pill">માર્ગદર્શન</span>
+                <span class="val-pill gold">સમૃદ્ધ ખેતી</span>
               </div>
-              <div class="s1-card-title">માટી</div>
-              <div class="s1-card-sub">Soil Health</div>
-            </div>
-            <div class="s1-card elev-1 anim-pop" style="--d:0.42s">
-              <div class="s1-icon">
-                <svg viewBox="0 0 48 48" fill="none"><path d="M24 8 C12 22, 11 36, 24 38 C37 36, 36 22, 24 8 Z" stroke="#f8de7e" stroke-width="2.4" fill="rgba(151,232,73,0.12)"/><path d="M19 28 Q22 33 27 31" stroke="#97e849" stroke-width="2.2" stroke-linecap="round"/></svg>
-              </div>
-              <div class="s1-card-title">પાણી</div>
-              <div class="s1-card-sub">Water Care</div>
-            </div>
-            <div class="s1-card elev-2 anim-pop" style="--d:0.54s">
-              <div class="s1-icon">
-                <svg viewBox="0 0 48 48" fill="none"><line x1="24" y1="38" x2="24" y2="18" stroke="#97e849" stroke-width="2.6" stroke-linecap="round"/><path d="M24 23 C12 12, 8 24, 24 27" stroke="#f8de7e" stroke-width="2.3" fill="rgba(248,222,126,0.15)"/><path d="M24 23 C36 12, 40 24, 24 27" stroke="#f8de7e" stroke-width="2.3" fill="rgba(248,222,126,0.15)"/></svg>
-              </div>
-              <div class="s1-card-title">પોષણ</div>
-              <div class="s1-card-sub">Nutrition</div>
-            </div>
-            <div class="s1-card elev-1 anim-pop" style="--d:0.66s">
-              <div class="s1-icon">
-                <svg viewBox="0 0 48 48" fill="none"><path d="M24 8 L37 14 L37 25 C37 33, 24 39, 24 39 C24 39, 11 33, 11 25 L11 14 Z" stroke="#f8de7e" stroke-width="2.3" fill="rgba(151,232,73,0.1)"/><circle cx="24" cy="23" r="4.5" fill="#97e849"/></svg>
-              </div>
-              <div class="s1-card-title">સંરક્ષણ</div>
-              <div class="s1-card-sub">Protection</div>
-            </div>
-            <div class="s1-card anim-pop" style="--d:0.78s">
-              <div class="s1-icon">
-                <svg viewBox="0 0 48 48" fill="none"><rect x="10" y="27" width="6" height="11" rx="1.5" fill="#c79042"/><rect x="21" y="21" width="6" height="17" rx="1.5" fill="#97e849"/><rect x="32" y="14" width="6" height="24" rx="1.5" fill="#f8de7e"/><path d="M10 21 L23 14 L37 8" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/></svg>
-              </div>
-              <div class="s1-card-title">ઉત્પાદન</div>
-              <div class="s1-card-sub">Production</div>
-            </div>
-          </div>
 
-          <div class="s1-values anim-up" style="--d:0.9s">
-            <span class="val-pill">જ્ઞાન</span>
-            <span class="val-pill">વિજ્ઞાન</span>
-            <span class="val-pill">માર્ગદર્શન</span>
-            <span class="val-pill gold">સમૃદ્ધ ખેતી</span>
-          </div>
+              <div class="mission-box anim-up" style="--d:0.55s">
+                <div class="mission-title">🎯 અમારું મિશન</div>
+                <div class="mission-txt">ગુજરાતના ખેડૂતોને વૈજ્ઞાનિક, ટકાઉ અને નફાકારક ખેતી તરફ માર્ગદર્શન આપવું.</div>
+              </div>
+            </div>
 
-          <div class="mission-box anim-up" style="--d:1.05s">
-            <div class="mission-title">🎯 અમારું મિશન</div>
-            <div class="mission-txt">ગુજરાતના ખેડૂતોને વૈજ્ઞાનિક, ટકાઉ અને નફાકારક ખેતી તરફ માર્ગદર્શન આપવું.</div>
+            <div class="s1-right">
+              <div class="s1-hero-photo anim-pop" style="--d:0.28s">
+                <img src="./assets/photos/indian-farmer-01.jpg" alt="Khedutpreneur Indian Farmer" />
+                <div class="s1-photo-caption">ખેડૂતથી ઉદ્યોગસાહસિક (Khedut + Entrepreneur)</div>
+              </div>
+
+              <div class="s1-cards">
+                <div class="s1-card anim-pop" style="--d:0.42s">
+                  <div class="s1-icon">
+                    <svg viewBox="0 0 48 48" fill="none"><path d="M8 34 Q24 18 40 34 Z" fill="#c79042" stroke="#f8de7e" stroke-width="2"/><path d="M19 25 L19 14 M28 24 L31 12" stroke="#97e849" stroke-width="2.5" stroke-linecap="round"/></svg>
+                  </div>
+                  <div class="s1-card-title">માટી</div>
+                  <div class="s1-card-sub">Soil</div>
+                </div>
+                <div class="s1-card anim-pop" style="--d:0.50s">
+                  <div class="s1-icon">
+                    <svg viewBox="0 0 48 48" fill="none"><path d="M24 8 C12 22, 11 36, 24 38 C37 36, 36 22, 24 8 Z" stroke="#f8de7e" stroke-width="2.4" fill="rgba(151,232,73,0.12)"/><path d="M19 28 Q22 33 27 31" stroke="#97e849" stroke-width="2.2" stroke-linecap="round"/></svg>
+                  </div>
+                  <div class="s1-card-title">પાણી</div>
+                  <div class="s1-card-sub">Water</div>
+                </div>
+                <div class="s1-card anim-pop" style="--d:0.58s">
+                  <div class="s1-icon">
+                    <svg viewBox="0 0 48 48" fill="none"><line x1="24" y1="38" x2="24" y2="18" stroke="#97e849" stroke-width="2.6" stroke-linecap="round"/><path d="M24 23 C12 12, 8 24, 24 27" stroke="#f8de7e" stroke-width="2.3" fill="rgba(248,222,126,0.15)"/><path d="M24 23 C36 12, 40 24, 24 27" stroke="#f8de7e" stroke-width="2.3" fill="rgba(248,222,126,0.15)"/></svg>
+                  </div>
+                  <div class="s1-card-title">પોષણ</div>
+                  <div class="s1-card-sub">Nutrition</div>
+                </div>
+                <div class="s1-card anim-pop" style="--d:0.66s">
+                  <div class="s1-icon">
+                    <svg viewBox="0 0 48 48" fill="none"><path d="M24 8 L37 14 L37 25 C37 33, 24 39, 24 39 C24 39, 11 33, 11 25 L11 14 Z" stroke="#f8de7e" stroke-width="2.3" fill="rgba(151,232,73,0.1)"/><circle cx="24" cy="23" r="4.5" fill="#97e849"/></svg>
+                  </div>
+                  <div class="s1-card-title">સંરક્ષણ</div>
+                  <div class="s1-card-sub">Protection</div>
+                </div>
+                <div class="s1-card anim-pop" style="--d:0.74s">
+                  <div class="s1-icon">
+                    <svg viewBox="0 0 48 48" fill="none"><rect x="10" y="27" width="6" height="11" rx="1.5" fill="#c79042"/><rect x="21" y="21" width="6" height="17" rx="1.5" fill="#97e849"/><rect x="32" y="14" width="6" height="24" rx="1.5" fill="#f8de7e"/><path d="M10 21 L23 14 L37 8" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/></svg>
+                  </div>
+                  <div class="s1-card-title">ઉત્પાદન</div>
+                  <div class="s1-card-sub">Yield</div>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
